@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family Winter Trip 2026</title>
-<meta name="description" content="Sixteen days: London, Barcelona for Christmas, Lisbon, and London again for New Year.">
+<meta name="description" content="Sixteen days: London, Barcelona for Christmas, Lisbon and Porto, and London again for New Year.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap" rel="stylesheet">
@@ -21,6 +21,7 @@
   --london:#bd2d38;
   --barcelona:#a86400;
   --lisbon:#14659f;
+  --porto:#0f766e;
   --flight:#7a1f3d;
   --ok:#1d7a4c;   --ok-bg:#e2f3ea;
   --warn:#8a5a00; --warn-bg:#fbeecb;
@@ -39,14 +40,14 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --paper:#0a101c; --surface:#131c2c; --ink:#e8edf6; --muted:#9aa7bc; --line:#27334a;
-    --london:#f47f85; --barcelona:#f0b84a; --lisbon:#74bcee; --flight:#e591ad;
+    --london:#f47f85; --barcelona:#f0b84a; --lisbon:#74bcee; --porto:#5fd3c4; --flight:#e591ad;
     --ok:#6fd19e; --ok-bg:#15342a; --warn:#f0c35a; --warn-bg:#3a2e12; --info:#86bdf2; --info-bg:#172c44;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --paper:#0a101c; --surface:#131c2c; --ink:#e8edf6; --muted:#9aa7bc; --line:#27334a;
-  --london:#f47f85; --barcelona:#f0b84a; --lisbon:#74bcee; --flight:#e591ad;
+  --london:#f47f85; --barcelona:#f0b84a; --lisbon:#74bcee; --porto:#5fd3c4; --flight:#e591ad;
   --ok:#6fd19e; --ok-bg:#15342a; --warn:#f0c35a; --warn-bg:#3a2e12; --info:#86bdf2; --info-bg:#172c44;
   color-scheme:dark;
 }
@@ -447,7 +448,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   <div class="hero-inner">
     <div>
       <p class="eyebrow">Family winter trip · 19 Dec 2026 to 3 Jan 2027</p>
-      <h1>Christmas in <em class="bcn">Barcelona</em>, New Year in <em class="lon">London</em>, and <em class="lis">Lisbon</em> in between.</h1>
+      <h1>Christmas in <em class="bcn">Barcelona</em>, New Year in <em class="lon">London</em>, and <em class="lis">Portugal</em> in between.</h1>
       <p class="lede">Mum, Dad and sister fly in from Kuala Lumpur for sixteen days. <strong>The four Qatar flights are fixed.</strong> Everything between them is a plan built around Christmas closures and midnight on the Thames.</p>
 
       <div class="count">
@@ -470,7 +471,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
 
     <div class="globe">
       <div class="globe-stage" id="globe-stage" hidden>
-        <canvas id="globe-canvas" tabindex="0" role="img" aria-label="Globe showing the route from Kuala Lumpur through Doha to London, Barcelona and Lisbon. Drag to turn it. Arrow keys turn it, plus and minus zoom."></canvas>
+        <canvas id="globe-canvas" tabindex="0" role="img" aria-label="Globe showing the route from Kuala Lumpur through Doha to London, Barcelona, Lisbon and Porto. Drag to turn it. Arrow keys turn it, plus and minus zoom."></canvas>
         <div class="globe-zoom">
           <button type="button" id="globe-in" aria-label="Zoom in">+</button>
           <button type="button" id="globe-out" aria-label="Zoom out">&minus;</button>
@@ -485,15 +486,17 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <button type="button" data-stop="lon" aria-pressed="false">London</button>
           <button type="button" data-stop="bcn" aria-pressed="false">Barcelona</button>
           <button type="button" data-stop="lis" aria-pressed="false">Lisbon</button>
+          <button type="button" data-stop="opo" aria-pressed="false">Porto</button>
         </div>
         <p class="globe-info" id="globe-info" aria-live="polite"></p>
       </div>
-      <svg class="map" id="map-fallback" viewBox="0 0 460 330" role="img" aria-label="Route map: Kuala Lumpur to London, then Barcelona, Lisbon and back to London">
+      <svg class="map" id="map-fallback" viewBox="0 0 460 330" role="img" aria-label="Route map: Kuala Lumpur to London, then Barcelona, Lisbon, Porto and back to London">
         <path class="grat" d="M0 96Q230 62 460 96M0 176Q230 142 460 176M0 256Q230 222 460 256M120 0Q100 165 120 330M330 0Q350 165 330 330"/>
         <path class="leg inbound" d="M454 150C392 92 302 62 224 70"/>
         <path class="leg" d="M215 70Q310 120 330 235"/>
         <path class="leg" d="M330 235Q215 300 95 262"/>
-        <path class="leg" d="M95 262Q95 130 215 70"/>
+        <path class="leg" d="M95 262Q80 236 104 214"/>
+        <path class="leg" d="M104 214Q110 120 215 70"/>
         <text class="t-date" x="454" y="170" text-anchor="end">from Kuala Lumpur</text>
         <text class="t-date" x="454" y="184" text-anchor="end">via Doha, 20 Dec</text>
         <text class="t-leg" x="302" y="130">22 Dec</text>
@@ -502,12 +505,15 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <circle cx="215" cy="70" r="8" fill="#f7939a"/><circle cx="215" cy="70" r="14" fill="none" stroke="#f7939a" stroke-opacity=".45"/>
         <circle cx="330" cy="235" r="8" fill="#f6c15c"/>
         <circle cx="95" cy="262" r="8" fill="#86c8f5"/>
+        <circle cx="104" cy="214" r="7" fill="#5fd3c4"/>
         <text class="t-date" x="215" y="24" text-anchor="middle">20–22 Dec · 30 Dec–2 Jan</text>
         <text class="t-city" x="215" y="46" text-anchor="middle">London</text>
         <text class="t-city" x="346" y="240">Barcelona</text>
         <text class="t-date" x="346" y="256">22–26 Dec</text>
         <text class="t-city" x="95" y="292" text-anchor="middle">Lisbon</text>
-        <text class="t-date" x="95" y="308" text-anchor="middle">26–30 Dec</text>
+        <text class="t-date" x="95" y="308" text-anchor="middle">26–28 Dec</text>
+        <text class="t-city" x="90" y="206" text-anchor="end">Porto</text>
+        <text class="t-date" x="90" y="190" text-anchor="end">28–30 Dec</text>
       </svg>
     </div>
   </div>
@@ -520,6 +526,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
     <a href="#london">London</a>
     <a href="#barcelona">Barcelona</a>
     <a href="#lisbon">Lisbon</a>
+    <a href="#porto">Porto</a>
     <a href="#new-year">New Year</a>
     <a href="#before-you-fly">Before you fly</a>
     <a href="#costs">Costs</a>
@@ -550,7 +557,8 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
     <article class="moment" style="--c:var(--london)"><span class="when">Mon 21 Dec · London</span><h3>The West End after dark</h3><p>Christmas lights overhead and the big tree at Covent Garden.</p></article>
     <article class="moment" style="--c:var(--barcelona)"><span class="when">Wed 23 Dec · Barcelona</span><h3>Inside the Sagrada Família</h3><p>Coloured light pouring through the stained glass.</p></article>
     <article class="moment" style="--c:var(--barcelona)"><span class="when">Fri 25 Dec · Barcelona</span><h3>Christmas lunch by the sea</h3><p>A long table, then sunset over the harbour from Montjuïc.</p></article>
-    <article class="moment" style="--c:var(--lisbon)"><span class="when">Mon 28 Dec · Sintra</span><h3>Pena Palace</h3><p>A red and yellow palace on a misty hilltop above the forest.</p></article>
+    <article class="moment" style="--c:var(--lisbon)"><span class="when">Sun 27 Dec · Lisbon</span><h3>Sunset from Alfama</h3><p>Terracotta roofs tumbling down to the river from the Santa Luzia viewpoint.</p></article>
+    <article class="moment" style="--c:var(--porto)"><span class="when">Tue 29 Dec · Porto</span><h3>Port wine in Gaia</h3><p>Old cellars across the river, with the Ribeira lit up on the other bank.</p></article>
     <article class="moment" style="--c:var(--london)"><span class="when">Thu 31 Dec · London</span><h3>Midnight on the Thames</h3><p>Big Ben strikes twelve and the London Eye lights up.</p></article>
   </div>
 </section>
@@ -607,8 +615,13 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <span class="pill ok">Booked</span>
         </li>
         <li>
-          <input type="checkbox" id="c-fl-lon">
-          <label for="c-fl-lon"><span class="what">Lisbon to London, Wed 30 Dec</span><span class="note">TAP or British Airways to Heathrow, easyJet to Gatwick or Luton, Ryanair to Stansted. About 2h 50m.</span></label>
+          <input type="checkbox" id="c-train-opo">
+          <label for="c-train-opo"><span class="what">Train Lisbon to Porto, Mon 28 Dec</span><span class="note">Alfa Pendular, about 3 hours, roughly €36 each in standard class. Book on cp.pt. It leaves from Santa Apolónia and stops at Oriente.</span></label>
+          <span class="pill warn">To book</span>
+        </li>
+        <li>
+          <input type="checkbox" id="c-fl-opo">
+          <label for="c-fl-opo"><span class="what">Porto to London, Wed 30 Dec</span><span class="note">easyJet to Luton or Gatwick, Ryanair to Stansted, TAP to Gatwick, BA to Gatwick. About 2h 20m. Prices were high in late November.</span></label>
           <span class="pill warn">To book</span>
         </li>
       </ul>
@@ -628,8 +641,13 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <span class="pill ok">Booked</span>
         </li>
         <li>
-          <input type="checkbox" id="c-hotel-lis">
-          <label for="c-hotel-lis"><span class="what">Lisbon, 26 to 30 Dec (4 nights)</span><span class="note">Baixa or Chiado keeps the walking flat. The rest of the city is steep.</span></label>
+          <input type="checkbox" id="c-hotel-lis2" checked>
+          <label for="c-hotel-lis2"><span class="what">Lisbon, 26 to 28 Dec (2 nights)</span><span class="note">Lumen Hotel, two Deluxe Twin Rooms, room only. Prepaid and non-refundable. City tax of €32 is paid at the hotel. Booking number is in the confirmation email.</span></label>
+          <span class="pill ok">Booked</span>
+        </li>
+        <li>
+          <input type="checkbox" id="c-hotel-opo">
+          <label for="c-hotel-opo"><span class="what">Porto, 28 to 30 Dec (2 nights)</span><span class="note">Ribeira, Baixa or near São Bento station keeps everything walkable. Two twin rooms.</span></label>
           <span class="pill warn">To book</span>
         </li>
         <li>
@@ -660,7 +678,12 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         </li>
         <li>
           <input type="checkbox" id="c-lisbon-tix">
-          <label for="c-lisbon-tix"><span class="what">Pena Palace (28 Dec) and Belém Tower (29 Dec)</span><span class="note">Timed tickets. Belém Tower now limits visitors each day.</span></label>
+          <label for="c-lisbon-tix"><span class="what">Jerónimos Monastery and Belém Tower (27 Dec)</span><span class="note">Timed tickets. Belém Tower now limits visitors each day.</span></label>
+          <span class="pill warn">To book</span>
+        </li>
+        <li>
+          <input type="checkbox" id="c-porto-tix">
+          <label for="c-porto-tix"><span class="what">Livraria Lello and a port cellar tour (29 Dec)</span><span class="note">Lello sells timed entry tickets online. Cellar tours in Gaia are worth booking for a set time.</span></label>
           <span class="pill warn">To book</span>
         </li>
       </ul>
@@ -756,7 +779,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         </div>
         <div class="pass-stub"><dl><div><dt>Flight</dt><dd class="no">VY1146</dd></div><div><dt>Date</dt><dd>Sat 26 Dec</dd></div><div><dt>Bags</dt><dd>2 cabin, 2 × 25 kg checked</dd></div></dl></div>
       </article>
-      <p class="small muted">Lisbon to London on 30 Dec is still to book.</p>
+      <p class="small muted">Porto to London on 30 Dec is still to book.</p>
     </div>
   </div>
   <p class="small muted" style="max-width:70ch">The return connection in Doha is short at 1h 40m. Both flights are on one ticket, so Qatar rebooks you if the first one runs late. The baggage allowance is 10 kg lower on the way home.</p>
@@ -774,6 +797,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <button type="button" data-filter="london" aria-pressed="false">London</button>
       <button type="button" data-filter="barcelona" aria-pressed="false">Barcelona</button>
       <button type="button" data-filter="lisbon" aria-pressed="false">Lisbon</button>
+      <button type="button" data-filter="porto" aria-pressed="false">Porto</button>
     </div>
   </div>
 
@@ -798,7 +822,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   <div class="leg" id="london" data-city="london" style="--c:var(--london)">
     <header class="chapter">
       <div>
-        <p class="kicker">Stop 1 of 4 · Sun 20 to Tue 22 Dec · 2 nights</p>
+        <p class="kicker">Stop 1 of 5 · Sun 20 to Tue 22 Dec · 2 nights</p>
         <h3 class="ch-city">London, <em>hello</em></h3>
         <p class="ch-line">Land, shake off the flight, and see the postcard sights dressed for Christmas.</p>
       </div>
@@ -864,7 +888,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   <div class="leg" id="barcelona" data-city="barcelona" style="--c:var(--barcelona)">
     <header class="chapter">
       <div>
-        <p class="kicker">Stop 2 of 4 · Tue 22 to Sat 26 Dec · 4 nights</p>
+        <p class="kicker">Stop 2 of 5 · Tue 22 to Sat 26 Dec · 4 nights</p>
         <h3 class="ch-city">Barcelona, <em>Bon Nadal</em></h3>
         <p class="ch-line">Christmas somewhere mild: Gaudí, a morning up in the mountains at Montserrat, and lunch by the sea on Christmas Day.</p>
       </div>
@@ -931,8 +955,8 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
             <li><span class="slot">Morning</span><span class="txt">Shops are closed again for Sant Esteve. Breakfast nearby, pack and check out.</span></li>
             <li><span class="slot">09:45</span><span class="txt">Taxi from the hotel to Barcelona Terminal 1, about 25 to 30 minutes on quiet holiday roads.</span></li>
             <li><span class="slot">12:15</span><span class="txt">Vueling VY1146 to Lisbon, landing at 13:25 local time. Bag drop closes 40 minutes before departure and boarding ends 20 minutes before. Lisbon is one hour behind Barcelona. No passport control, as both are in Schengen.</span></li>
-            <li><span class="slot">Afternoon</span><span class="txt">Taxi or metro into the centre, about 20 to 25 minutes, and check in.</span></li>
-            <li><span class="slot">Evening</span><span class="txt">Christmas lights at Praça do Comércio and dinner in Chiado.</span></li>
+            <li><span class="slot">Afternoon</span><span class="txt">Taxi to Lumen Hotel near Picoas, about 15 minutes. Check-in is from 3pm; the hotel can hold the bags if the rooms are not ready.</span></li>
+            <li><span class="slot">Evening</span><span class="txt">Taxi down to Praça do Comércio for the Christmas lights, then dinner in Chiado. Back at the hotel, the light show in the garden.</span></li>
           </ul>
           <p class="heads"><b>Bags:</b> an under-seat bag each, two overhead cabin bags and two 25 kg checked bags. A second or oversized cabin bag is charged at the gate, up to €75.</p>
         </div>
@@ -944,61 +968,96 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   <div class="leg" id="lisbon" data-city="lisbon" style="--c:var(--lisbon)">
     <header class="chapter">
       <div>
-        <p class="kicker">Stop 3 of 4 · Sat 26 to Wed 30 Dec · 4 nights</p>
+        <p class="kicker">Stop 3 of 5 · Sat 26 to Mon 28 Dec · 2 nights</p>
         <h3 class="ch-city">Lisbon, <em>devagar</em></h3>
-        <p class="ch-line">Slowly does it: tiled streets, viewpoints and warm custard tarts, plus a fairy-tale palace in the hills.</p>
+        <p class="ch-line">Slowly does it: tiled streets, viewpoints and warm custard tarts by the river.</p>
       </div>
       <svg class="skyline" aria-hidden="true"><use href="#sky-lisbon"/></svg>
       <dl class="facts">
         <div><dt>Weather</dt><dd>9 to 15 °C, showers likely</dd></div>
         <div><dt>Clock</dt><dd>8 hours behind KL</dd></div>
         <div><dt>Dark by</dt><dd>5:30pm</dd></div>
-        <div><dt>Getting around</dt><dd>Cheap taxis for the hills</dd></div>
+        <div><dt>Getting around</dt><dd>Metro and cheap taxis for the hills</dd></div>
       </dl>
     </header>
     <div class="extras">
-      <div class="extra stay"><b>Stay · to book</b>Four nights in Baixa or Chiado, the flat part of town.</div>
-      <div class="extra"><b>Taste</b>Pastéis de nata warm with cinnamon, bacalhau à Brás, seafood rice.</div>
-      <div class="extra"><b>Why these dates</b>They miss every holiday closure. National monuments shut on 25 December and 1 January, and last year on the 24th and 31st too.</div>
-      <div class="extra"><b>If it rains</b>The Oceanário, one of Europe's big aquariums, or the National Tile Museum (closed Mondays).</div>
+      <div class="extra stay"><b>Stay · booked</b>Lumen Hotel &amp; the Lisbon Light Show, near Picoas metro, north of Avenida da Liberdade. Two Deluxe Twin Rooms, room only. Check-in from 3pm, check-out by noon. A rooftop pool and bar, and a light show in the garden every evening. Baixa is a 10 to 15 minute taxi, or the metro with a change at Marquês de Pombal.</div>
+      <div class="extra"><b>Taste</b>Pastéis de nata warm with cinnamon, bacalhau à Brás, seafood rice. Breakfast at a pastelaria near the hotel.</div>
+      <div class="extra"><b>Why these dates</b>They miss the holiday closures. National monuments shut on 25 December and 1 January.</div>
+      <div class="extra"><b>If it rains</b>The Oceanário, one of Europe's big aquariums, or the Gulbenkian Museum, a short walk from the hotel.</div>
     </div>
     <div class="days">
       <article class="day" data-date="2026-12-27">
         <div class="date"><span class="dow">Sun</span><span class="num">27</span><span class="mon">Dec</span></div>
         <div class="day-body">
-          <div class="day-title"><h4>Old Lisbon</h4></div>
+          <div class="day-title"><h4>Belém and old Lisbon</h4></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">Taxi up to Castelo de São Jorge, then walk down through Alfama to the Santa Luzia viewpoint.</span></li>
-            <li><span class="slot">Lunch</span><span class="txt">Alfama.</span></li>
-            <li><span class="slot">Afternoon</span><span class="txt">Tram 28 or a tuk-tuk back to Chiado. Pastéis de nata and the Santa Justa viewpoint.</span></li>
+            <li><span class="slot">Morning</span><span class="txt">Taxi to Belém, about 20 minutes. Jerónimos Monastery at opening time, before the queue builds, then custard tarts at Pastéis de Belém next door.</span></li>
+            <li><span class="slot">Late morning</span><span class="txt">Belém Tower and the Monument to the Discoveries along the river.</span></li>
+            <li><span class="slot">Afternoon</span><span class="txt">Taxi up to Castelo de São Jorge, then walk down through Alfama to the Santa Luzia viewpoint for sunset.</span></li>
+            <li><span class="slot">Evening</span><span class="txt">Fado dinner in Alfama, booked ahead.</span></li>
           </ul>
-          <p class="heads"><b>Hills:</b> the old town is steep and cobbled. Wear shoes with grip and take taxis for the climbs.</p>
+          <p class="heads"><b>Hills:</b> the old town is steep and cobbled. Wear shoes with grip and take taxis for the climbs. <b>Belém Tower</b> reopened in May 2026 and caps visitors at about 900 a day, so book ahead.</p>
         </div>
       </article>
 
+      <article class="day travel" data-date="2026-12-28">
+        <div class="date"><span class="dow">Mon</span><span class="num">28</span><span class="mon">Dec</span></div>
+        <div class="day-body">
+          <div class="day-title"><h4>Train to Porto</h4><span class="pill warn">Train to book</span></div>
+          <ul class="plan">
+            <li><span class="slot">Morning</span><span class="txt">Breakfast nearby, check out by noon. Taxi to the station with the bags, or the red metro line from Saldanha to Oriente.</span></li>
+            <li><span class="slot">Midday</span><span class="txt">Alfa Pendular to Porto Campanhã, about 3 hours. The ticket includes the short connecting train into São Bento in the centre.</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Porto -->
+  <div class="leg" id="porto" data-city="porto" style="--c:var(--porto)">
+    <header class="chapter">
+      <div>
+        <p class="kicker">Stop 4 of 5 · Mon 28 to Wed 30 Dec · 2 nights</p>
+        <h3 class="ch-city">Porto, <em>à beira-rio</em></h3>
+        <p class="ch-line">By the river: tiled churches, the great iron bridge, and port wine in the old cellars across the water.</p>
+      </div>
+      <svg class="skyline" aria-hidden="true"><use href="#sky-lisbon"/></svg>
+      <dl class="facts">
+        <div><dt>Weather</dt><dd>6 to 14 °C, rain likely</dd></div>
+        <div><dt>Clock</dt><dd>8 hours behind KL</dd></div>
+        <div><dt>Dark by</dt><dd>5:20pm</dd></div>
+        <div><dt>Getting around</dt><dd>On foot, metro and taxis for the hills</dd></div>
+      </dl>
+    </header>
+    <div class="extras">
+      <div class="extra stay"><b>Stay · to book</b>Two nights near Ribeira, Baixa or São Bento station, so the riverfront and the sights are walkable.</div>
+      <div class="extra"><b>Taste</b>A francesinha (the famous layered sandwich in sauce), grilled sardines, and a glass of tawny port.</div>
+      <div class="extra"><b>If it rains</b>The Bolhão market, Livraria Lello and a long lunch, or a port cellar tour, which is all indoors.</div>
+    </div>
+    <div class="days">
       <article class="day" data-date="2026-12-28">
         <div class="date"><span class="dow">Mon</span><span class="num">28</span><span class="mon">Dec</span></div>
         <div class="day-body">
-          <div class="day-title"><h4>Sintra day trip</h4></div>
+          <div class="day-title"><h4>Arrive in Porto</h4></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">Train from Rossio station, about 40 minutes. Pena Palace with timed tickets.</span></li>
-            <li><span class="slot">Lunch</span><span class="txt">Sintra old town. Try a travesseiro pastry.</span></li>
-            <li><span class="slot">Afternoon</span><span class="txt">Quinta da Regaleira gardens, then the train back before dark.</span></li>
+            <li><span class="slot">Afternoon</span><span class="txt">Check in, then São Bento station's blue-and-white tiled hall, and down the hill to the Ribeira riverfront.</span></li>
+            <li><span class="slot">Evening</span><span class="txt">Walk across the lower deck of the Dom Luís I bridge to Gaia for the view back over the lit-up Ribeira. Dinner by the river.</span></li>
           </ul>
-          <p class="heads"><b>Why Monday:</b> Belém's monuments are closed on Mondays, so Sintra goes here. Bring a waterproof layer. Sintra is colder and wetter than Lisbon.</p>
         </div>
       </article>
 
       <article class="day" data-date="2026-12-29">
         <div class="date"><span class="dow">Tue</span><span class="num">29</span><span class="mon">Dec</span></div>
         <div class="day-body">
-          <div class="day-title"><h4>Belém</h4></div>
+          <div class="day-title"><h4>Port and the old town</h4></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">Jerónimos Monastery at opening time, before the queue builds. Custard tarts at Pastéis de Belém next door.</span></li>
-            <li><span class="slot">Afternoon</span><span class="txt">Belém Tower and the Monument to the Discoveries along the river.</span></li>
-            <li><span class="slot">Evening</span><span class="txt">Fado dinner in Alfama or Bairro Alto.</span></li>
+            <li><span class="slot">Morning</span><span class="txt">Livraria Lello with a timed ticket, then up the Clérigos Tower for the view over the rooftops.</span></li>
+            <li><span class="slot">Lunch</span><span class="txt">Bolhão market, or a francesinha nearby.</span></li>
+            <li><span class="slot">Afternoon</span><span class="txt">A port cellar tour and tasting in Gaia, then the cable car along the river or a short six-bridges boat trip on the Douro.</span></li>
+            <li><span class="slot">Evening</span><span class="txt">Dinner in Ribeira or Baixa.</span></li>
           </ul>
-          <p class="heads"><b>Belém Tower</b> reopened in May 2026 after a year of restoration and now caps visitors at about 900 a day. Book ahead.</p>
+          <p class="heads"><b>Hills:</b> Porto is steep between the river and the centre. Take a taxi up and walk down.</p>
         </div>
       </article>
 
@@ -1007,8 +1066,8 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div class="day-body">
           <div class="day-title"><svg aria-hidden="true"><use href="#plane"/></svg><h4>Fly back to London</h4><span class="pill warn">Flight to book</span></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">Last walk and lunch at the Time Out Market.</span></li>
-            <li><span class="slot">Flight</span><span class="txt">An afternoon direct flight, about 2h 50m. Lisbon and London share a time zone. Passports are checked leaving Portugal and entering the UK.</span></li>
+            <li><span class="slot">Morning</span><span class="txt">A last coffee and pastry, then a taxi to Porto airport, about 20 to 30 minutes, or metro line E.</span></li>
+            <li><span class="slot">Flight</span><span class="txt">A direct flight to London, about 2h 20m. Porto and London share a time zone. Passports are checked leaving Portugal and entering the UK.</span></li>
             <li><span class="slot">Evening</span><span class="txt">Check in to the second London hotel. Quiet dinner nearby.</span></li>
           </ul>
         </div>
@@ -1020,7 +1079,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   <div class="leg" id="new-year" data-city="london" style="--c:var(--london)">
     <header class="chapter">
       <div>
-        <p class="kicker">Stop 4 of 4 · Wed 30 Dec to Sat 2 Jan · 3 nights</p>
+        <p class="kicker">Stop 5 of 5 · Wed 30 Dec to Sat 2 Jan · 3 nights</p>
         <h3 class="ch-city">London, <em>at midnight</em></h3>
         <p class="ch-line">Back for the countdown: fireworks over the Thames, then a slow New Year's Day.</p>
       </div>
@@ -1120,7 +1179,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
     <div class="note-card">
       <h3>UK entry</h3>
       <p>Malaysian passport holders need a UK Electronic Travel Authorisation before boarding. Apply in the UK ETA app or on gov.uk, one per traveller, children included.</p>
-      <p>It lasts two years and allows repeat visits, so the same ETA covers coming back from Lisbon on 30 December. A decision usually takes up to three working days.</p>
+      <p>It lasts two years and allows repeat visits, so the same ETA covers coming back from Porto on 30 December. A decision usually takes up to three working days.</p>
     </div>
     <div class="note-card">
       <h3>Spain and Portugal entry</h3>
@@ -1134,8 +1193,8 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
     </div>
     <div class="note-card">
       <h3>Passports and money</h3>
-      <p>Carry passports on every flight. London to Barcelona and Lisbon to London both cross a border.</p>
-      <p>Pounds in London, euros in Barcelona and Lisbon. Cards work almost everywhere; keep a few coins for market stalls.</p>
+      <p>Carry passports on every flight. London to Barcelona and Porto to London both cross a border.</p>
+      <p>Pounds in London, euros in Barcelona and Portugal. Cards work almost everywhere; keep a few coins for market stalls.</p>
     </div>
   </div>
 
@@ -1148,6 +1207,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <tr><td>London</td><td class="mono">3 to 8 °C</td><td>Warm coat, hat, gloves. Thermals for New Year's Eve.</td></tr>
           <tr><td>Barcelona</td><td class="mono">8 to 15 °C</td><td>Light jacket and a jumper. Sunglasses.</td></tr>
           <tr><td>Lisbon</td><td class="mono">9 to 15 °C</td><td>Jacket, a waterproof, and shoes with grip for the cobbles.</td></tr>
+          <tr><td>Porto</td><td class="mono">6 to 14 °C</td><td>Warm layers and a proper raincoat. It is wetter than Lisbon.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1412,7 +1472,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
     var stage = $('globe-stage'), gc = $('globe-canvas');
     if (!window.d3 || !d3.geoOrthographic || !gc.getContext || typeof GEO === 'undefined') { return; }
     var g = gc.getContext('2d');
-    var KUL = [101.71, 2.75], DOH = [51.61, 25.27], LON = [-0.13, 51.51], BCN = [2.17, 41.39], LIS = [-9.14, 38.72];
+    var KUL = [101.71, 2.75], DOH = [51.61, 25.27], LON = [-0.13, 51.51], BCN = [2.17, 41.39], LIS = [-9.14, 38.72], OPO = [-8.61, 41.15];
     var STOPS = {
       kul: { at: KUL, name: 'Kuala Lumpur', color: '#f3f6fc', z: 1.8, label: [-12, 5, 'right'], always: true,
         info: '<strong>Kuala Lumpur.</strong> Home. Take-off Sat 19 Dec at 21:15, back Sun 3 Jan at 14:40. <a href="#flights">See the flights</a>' },
@@ -1423,7 +1483,9 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
       bcn: { at: BCN, name: 'Barcelona', color: '#f6c15c', z: 3, label: [13, 5, 'left'],
         info: '<strong>Barcelona.</strong> Tue 22 to Sat 26 Dec. Gaudí, a day up Montserrat, and Christmas by the sea. <a href="#barcelona">See the plan</a>' },
       lis: { at: LIS, name: 'Lisbon', color: '#86c8f5', z: 3, label: [-13, 5, 'right'],
-        info: '<strong>Lisbon.</strong> Sat 26 to Wed 30 Dec, with a day in Sintra. <a href="#lisbon">See the plan</a>' }
+        info: '<strong>Lisbon.</strong> Sat 26 to Mon 28 Dec. Belém, Alfama and a hotel with a light show. <a href="#lisbon">See the plan</a>' },
+      opo: { at: OPO, name: 'Porto', color: '#5fd3c4', z: 3, label: [-13, 5, 'right'],
+        info: '<strong>Porto.</strong> Mon 28 to Wed 30 Dec. The Ribeira, port cellars and the Dom Luís bridge. <a href="#porto">See the plan</a>' }
     };
     var HI = [['uk', '#f7939a'], ['es', '#f6c15c'], ['pt', '#86c8f5'], ['my', '#f5c451'], ['qa', '#f5c451']];
     var LEGS = [
@@ -1431,13 +1493,14 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
       { from: DOH, to: LON, ms: 2600, z0: 1.4, z1: 2.8, text: '<strong>Sun 20 Dec.</strong> QR119, Doha to London. Landing at Heathrow at 08:00.' },
       { from: LON, to: BCN, ms: 1700, z0: 2.8, z1: 3.2, text: '<strong>Tue 22 Dec.</strong> London to Barcelona, about 2h 10m. Christmas starts here.' },
       { from: BCN, to: LIS, ms: 1700, z0: 3.2, z1: 3.2, text: '<strong>Sat 26 Dec.</strong> Barcelona to Lisbon, about 2 hours.' },
-      { from: LIS, to: LON, ms: 1900, z0: 3.2, z1: 2.8, text: '<strong>Wed 30 Dec.</strong> Lisbon to London, about 2h 50m. Back for the fireworks.' },
+      { from: LIS, to: OPO, ms: 1300, z0: 3.2, z1: 3.2, text: '<strong>Mon 28 Dec.</strong> Train from Lisbon to Porto, about 3 hours.' },
+      { from: OPO, to: LON, ms: 1900, z0: 3.2, z1: 2.8, text: '<strong>Wed 30 Dec.</strong> Porto to London, about 2h 20m. Back for the fireworks.' },
       { from: LON, to: DOH, ms: 2600, z0: 2.8, z1: 1.4, text: '<strong>Sat 2 Jan.</strong> QR8, London to Doha. 6h 45m.' },
       { from: DOH, to: KUL, ms: 2600, z0: 1.4, z1: 1.2, text: '<strong>Sun 3 Jan.</strong> QR852, Doha to Kuala Lumpur. Home at 14:40.' }
     ];
     var INTRO = '<strong>Spin the globe.</strong> Drag to turn it, tap a stop, or play the whole trip.';
     function seg(a, b){ return { type: 'LineString', coordinates: [a, b] }; }
-    var LONG = [seg(KUL, DOH), seg(DOH, LON)], EURO = [seg(LON, BCN), seg(BCN, LIS), seg(LIS, LON)];
+    var LONG = [seg(KUL, DOH), seg(DOH, LON)], EURO = [seg(LON, BCN), seg(BCN, LIS), seg(LIS, OPO), seg(OPO, LON)];
     var grat = d3.geoGraticule10();
     var proj = d3.geoOrthographic().clipAngle(90).precision(0.4), path = d3.geoPath(proj, g);
     var mid = d3.geoInterpolate(LON, KUL)(0.5);
@@ -1662,8 +1725,11 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['INNSiDE Barcelona Apolo, 22 to 26 Dec (prepaid)', 'hotels', 'EUR', true, '899.16'],
         ['Barcelona city tax, paid at the hotel',          'hotels',  'EUR', false, '147.84'],
         ['Vueling VY1146 Barcelona to Lisbon, 26 Dec (with bags)', 'flights', 'EUR', true, '585.96'],
-        ['Lisbon hotel, 26 to 30 Dec',                     'hotels',  'EUR', false],
-        ['Flight Lisbon to London, 30 Dec',                'flights', 'GBP', false],
+        ['Lumen Hotel Lisbon, 26 to 28 Dec (prepaid)',     'hotels',  'GBP', true, '377.56'],
+        ['Lisbon city tax, paid at the hotel',            'hotels',  'EUR', false, '32'],
+        ['Train Lisbon to Porto, 28 Dec',                  'transport','EUR', false],
+        ['Porto hotel, 28 to 30 Dec',                      'hotels',  'EUR', false],
+        ['Flight Porto to London, 30 Dec',                 'flights', 'GBP', false],
         ['London hotel, 30 Dec to 2 Jan',                  'hotels',  'GBP', false],
         ["New Year's Eve fireworks tickets",               'tickets', 'GBP', false],
         ['Sagrada Família tickets',                        'tickets', 'EUR', false],
@@ -1671,7 +1737,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['UK ETA for each traveller',                      'other',   'GBP', false],
         ['Travel insurance',                               'other',   'MYR', false]
       ].map(function(r, i){ return { id:'d' + i, item:r[0], cat:r[1], cur:r[2], amt:r[4] || '', paid:r[3] }; }),
-      v: 5
+      v: 6
     };
   }
 
@@ -1719,6 +1785,23 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
     var vy = state.rows.filter(function(r){ return /Barcelona to Lisbon/.test(r.item) && r.amt === ''; })[0];
     if (vy) { vy.item = 'Vueling VY1146 Barcelona to Lisbon, 26 Dec (with bags)'; vy.cur = 'EUR'; vy.amt = '585.96'; vy.paid = true; }
     state.v = 5;
+  }
+  if (state.v < 6) {
+    var at = function(re){ for (var i = 0; i < state.rows.length; i++) { if (re.test(state.rows[i].item)) { return i; } } return -1; };
+    var li = at(/^Lisbon hotel, 26 to 30 Dec/);
+    if (li >= 0 && state.rows[li].amt === '') {
+      state.rows.splice(li, 1,
+        { id:'p1', item:'Lumen Hotel Lisbon, 26 to 28 Dec (prepaid)', cat:'hotels', cur:'GBP', amt:'377.56', paid:true },
+        { id:'p2', item:'Lisbon city tax, paid at the hotel', cat:'hotels', cur:'EUR', amt:'32', paid:false },
+        { id:'p3', item:'Train Lisbon to Porto, 28 Dec', cat:'transport', cur:'EUR', amt:'', paid:false },
+        { id:'p4', item:'Porto hotel, 28 to 30 Dec', cat:'hotels', cur:'EUR', amt:'', paid:false });
+    } else if (at(/Lumen/) < 0) {
+      state.rows.push({ id:'p1', item:'Lumen Hotel Lisbon, 26 to 28 Dec (prepaid)', cat:'hotels', cur:'GBP', amt:'377.56', paid:true },
+        { id:'p2', item:'Lisbon city tax, paid at the hotel', cat:'hotels', cur:'EUR', amt:'32', paid:false });
+    }
+    var fl = at(/^Flight Lisbon to London, 30 Dec/);
+    if (fl >= 0 && state.rows[fl].amt === '') { state.rows[fl].item = 'Flight Porto to London, 30 Dec'; }
+    state.v = 6;
   }
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }

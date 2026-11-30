@@ -640,10 +640,10 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   <div class="deadline">
     <div>
       <p class="kicker">Next to book</p>
-      <h2 id="deadline-h">Porto hotel and New Year hotel</h2>
+      <h2 id="deadline-h">Porto hotel</h2>
     </div>
     <div class="when" id="sale-count">Book soon</div>
-    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. The train from Lisbon to Porto on 28 December and the flight back to Stansted on 30 December are booked too. Still open: the Porto hotel for 28 to 30 December and the London hotel for New Year. <a href="#to-book">See the list</a></p>
+    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. The train from Lisbon to Porto on 28 December, the flight back to Stansted on 30 December and the London hotel for New Year are booked too. The only stay still open is the Porto hotel for 28 to 30 December. <a href="#to-book">See the list</a></p>
   </div>
 </section>
 
@@ -756,9 +756,9 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <span class="pill warn">To book</span>
         </li>
         <li>
-          <input type="checkbox" id="c-hotel-lon2">
-          <label for="c-hotel-lon2"><span class="what">London, 30 Dec to 2 Jan (3 nights)</span><span class="note">New Year prices rise fast. Pick somewhere central you can walk back to after midnight.</span></label>
-          <span class="pill warn">To book</span>
+          <input type="checkbox" id="c-hotel-lon3" checked>
+          <label for="c-hotel-lon3"><span class="what">London, 30 Dec to 2 Jan (3 nights)</span><span class="note">Back at the same London Docklands hotel by Canning Town station. £433 for three nights. Booking reference is in the confirmation email.</span></label>
+          <span class="pill ok">Booked</span>
         </li>
       </ul>
     </div>
@@ -1319,7 +1319,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <div class="sights-foot"><div class="sights-dots"></div><div class="sights-prog" aria-hidden="true"><i></i></div></div>
     </div>
     <div class="extras">
-      <div class="extra stay"><b>Stay · to book</b>Three nights, central. South Bank, Covent Garden or Westminster puts the fireworks within walking distance.</div>
+      <div class="extra stay"><b>Stay · booked</b>The same London Docklands hotel by Canning Town station. Three nights. The Jubilee line reaches Westminster in about 20 minutes.</div>
       <div class="extra"><b>Taste</b>A proper roast dinner, afternoon tea, and grazing through Borough Market.</div>
       <div class="extra stay"><b>Fireworks · booked</b>Red viewing area, entrance 5, on Victoria Embankment near Temple Place. Temple and Blackfriars are the nearest stations; check TfL on the day, as some stations close or run exit-only. Four e-tickets on one phone, so go in together.</div>
     </div>
@@ -1330,10 +1330,12 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <div class="day-title"><h4>New Year's Eve</h4><span class="pill ok">Red zone, entrance 5</span></div>
           <ul class="plan">
             <li><span class="slot">Morning</span><span class="txt">Tower Bridge and Borough Market.</span></li>
-            <li><span class="slot">Afternoon</span><span class="txt">Rest at the hotel. Layer up with thermals.</span></li>
+            <li><span class="slot">Afternoon</span><span class="txt">Back to Canning Town to rest. Layer up with thermals.</span></li>
+            <li><span class="slot">17:45</span><span class="txt">Jubilee line from Canning Town to Westminster or Waterloo, about 20 minutes, then on to the Strand.</span></li>
             <li><span class="slot">18:30</span><span class="txt">A hot, early dinner around the Strand or Covent Garden, then the toilet before heading down.</span></li>
             <li><span class="slot">21:00</span><span class="txt">In through entrance 5 on Victoria Embankment by Temple. Gates open at 20:00 and entry closes at 22:30, with no re-entry. Once inside, walk west along the river towards Waterloo Bridge and the London Eye for a closer view.</span></li>
             <li><span class="slot">00:00</span><span class="txt">Big Ben strikes twelve and the fireworks go up around the London Eye. The event ends at about 00:30. Leave slowly with the crowd.</span></li>
+            <li><span class="slot">After</span><span class="txt">Stations by the river get very busy or close, so walk east away from the crowds and pick up the Jubilee line or DLR back to Canning Town. Check TfL on the night for which stations are open.</span></li>
           </ul>
           <p class="heads"><b>Wear everything:</b> thermals, a hat over the ears, gloves, a scarf, warm waterproof shoes and hand warmers. <b>At the gate:</b> these are London resident tickets, so bring proof of the London address.</p>
         </div>
@@ -1358,7 +1360,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div class="day-body">
           <div class="day-title"><svg aria-hidden="true"><use href="#plane"/></svg><h4>Fly home</h4></div>
           <ul class="plan">
-            <li><span class="slot">10:45</span><span class="txt">Leave central London for Heathrow on the Elizabeth or Piccadilly line, or by pre-booked car.</span></li>
+            <li><span class="slot">10:15</span><span class="txt">Check out and leave Canning Town. Elizabeth line from Custom House towards Heathrow, about 1h 15m. Not every train goes to Terminal 4; if yours ends at Terminal 5, change at Heathrow Terminals 2 &amp; 3. With bags, a pre-booked car is easier.</span></li>
             <li><span class="slot">11:55</span><span class="txt">At Terminal 4, three hours before departure.</span></li>
             <li><span class="slot">14:55</span><span class="txt">QR8 to Doha.</span></li>
           </ul>
@@ -2016,14 +2018,14 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['Porto hotel, 28 to 30 Dec',                      'hotels',  'EUR', false],
         ['Ryanair FR520 Porto to London Stansted, 30 Dec (with bags)', 'flights', 'EUR', true, '686.66'],
         ['Coach Stansted to Stratford, 30 Dec',            'transport','GBP', false],
-        ['London hotel, 30 Dec to 2 Jan',                  'hotels',  'GBP', false],
+        ['London Docklands hotel, 30 Dec to 2 Jan',        'hotels',  'GBP', true, '433'],
         ["New Year's Eve fireworks tickets (Red zone)",    'tickets', 'GBP', true, '90.64'],
         ['Sagrada Família tickets',                        'tickets', 'EUR', false],
         ['Montserrat day trip tickets',                    'tickets', 'EUR', false],
         ['UK ETA for each traveller',                      'other',   'GBP', false],
         ['Travel insurance',                               'other',   'MYR', false]
       ].map(function(r, i){ return { id:'d' + i, item:r[0], cat:r[1], cur:r[2], amt:r[4] || '', paid:r[3] }; }),
-      v: 9
+      v: 10
     };
   }
 
@@ -2108,6 +2110,11 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
     var tr = state.rows.filter(function(r){ return /^Train Lisbon to Porto, 28 Dec/.test(r.item) && r.amt === ''; })[0];
     if (tr) { tr.item = 'CP Alfa Pendular Lisbon to Porto, 28 Dec'; tr.cur = 'EUR'; tr.amt = '142.80'; tr.paid = true; }
     state.v = 9;
+  }
+  if (state.v < 10) {
+    var lh = state.rows.filter(function(r){ return /^London hotel, 30 Dec to 2 Jan/.test(r.item) && r.amt === ''; })[0];
+    if (lh) { lh.item = 'London Docklands hotel, 30 Dec to 2 Jan'; lh.cur = 'GBP'; lh.amt = '433'; lh.paid = true; }
+    state.v = 10;
   }
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }

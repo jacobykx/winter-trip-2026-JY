@@ -639,11 +639,11 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
 <section aria-labelledby="deadline-h" style="gap:14px">
   <div class="deadline">
     <div>
-      <p class="kicker">Next to book</p>
-      <h2 id="deadline-h">Porto hotel</h2>
+      <p class="kicker">All travel and stays booked</p>
+      <h2 id="deadline-h">Left to sort: tickets, the Stansted coach and UK ETAs</h2>
     </div>
-    <div class="when" id="sale-count">Book soon</div>
-    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. The train from Lisbon to Porto on 28 December, the flight back to Stansted on 30 December and the London hotel for New Year are booked too. The only stay still open is the Porto hotel for 28 to 30 December. <a href="#to-book">See the list</a></p>
+    <div class="when" id="sale-count">Nearly there</div>
+    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. Every flight, train and hotel is now booked, including the Porto suites for 28 to 30 December. Still to do: timed tickets for the Sagrada Família, Montserrat, Belém and Lello, the coach from Stansted on 30 December, and a UK ETA for each traveller. <a href="#to-book">See the list</a></p>
   </div>
 </section>
 
@@ -751,9 +751,9 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <span class="pill ok">Booked</span>
         </li>
         <li>
-          <input type="checkbox" id="c-hotel-opo">
-          <label for="c-hotel-opo"><span class="what">Porto, 28 to 30 Dec (2 nights)</span><span class="note">Ribeira, Baixa or near São Bento station keeps everything walkable. Two twin rooms.</span></label>
-          <span class="pill warn">To book</span>
+          <input type="checkbox" id="c-hotel-opo2" checked>
+          <label for="c-hotel-opo2"><span class="what">Porto, 28 to 30 Dec (2 nights)</span><span class="note">The 6th Bridge Suites, Tapestry Collection by Hilton, by the Fontainhas viewpoint. Two one-bedroom twin suites with kitchenettes, €488 including city tax. Prepaid and non-refundable. Check-in from 3pm, check-out by noon. Breakfast with Hilton Gold to confirm with the hotel. Confirmation number is in the email.</span></label>
+          <span class="pill ok">Booked</span>
         </li>
         <li>
           <input type="checkbox" id="c-hotel-lon3" checked>
@@ -1239,7 +1239,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <div class="sights-foot"><div class="sights-dots"></div><div class="sights-prog" aria-hidden="true"><i></i></div></div>
     </div>
     <div class="extras">
-      <div class="extra stay"><b>Stay · to book</b>Two nights near Ribeira, Baixa or São Bento station, so the riverfront and the sights are walkable.</div>
+      <div class="extra stay"><b>Stay · booked</b>The 6th Bridge Suites, a new Tapestry Collection by Hilton hotel by the Fontainhas viewpoint, near the top of the Dom Luís I bridge. Two one-bedroom twin suites with kitchenettes. About 10 minutes on foot to São Bento and the cathedral; the streets are steep.</div>
       <div class="extra"><b>Taste</b>A francesinha (the famous layered sandwich in sauce), grilled sardines, and a glass of tawny port.</div>
       <div class="extra"><b>If it rains</b>The Bolhão market, Livraria Lello and a long lunch, or a port cellar tour, which is all indoors.</div>
     </div>
@@ -1249,8 +1249,8 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div class="day-body">
           <div class="day-title"><h4>Arrive in Porto</h4></div>
           <ul class="plan">
-            <li><span class="slot">15:00</span><span class="txt">From Campanhã, the free connecting train to São Bento takes about 4 minutes; use it within an hour of arriving. Look up at the blue-and-white tiled hall on the way out, then check in.</span></li>
-            <li><span class="slot">16:30</span><span class="txt">Down the hill to the Ribeira riverfront, then onto the Dom Luís I bridge for sunset at about 17:15.</span></li>
+            <li><span class="slot">15:00</span><span class="txt">Taxi from Campanhã to the hotel, about 10 minutes and easier with the cases than the connecting train and the hill. Check in from 15:00.</span></li>
+            <li><span class="slot">16:30</span><span class="txt">Past the Fontainhas viewpoint to the top of the Dom Luís I bridge for sunset at about 17:15, then down to the Ribeira riverfront. The tiled hall at São Bento is a short walk the next morning.</span></li>
             <li><span class="slot">Evening</span><span class="txt">Across the lower deck to Gaia for the view back over the lit-up Ribeira. Dinner by the river.</span></li>
           </ul>
         </div>
@@ -1772,7 +1772,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
       lis: { at: LIS, name: 'Lisbon', color: '#86c8f5', z: 3, label: [-13, 5, 'right'],
         info: '<strong>Lisbon.</strong> Sat 26 to Mon 28 Dec. Belém, Alfama and a hotel with a light show. <a href="#lisbon">See the plan</a>' },
       opo: { at: OPO, name: 'Porto', color: '#5fd3c4', z: 3, label: [-13, 5, 'right'],
-        info: '<strong>Porto.</strong> Mon 28 to Wed 30 Dec. The Ribeira, port cellars and the Dom Luís bridge. <a href="#porto">See the plan</a>' }
+        info: '<strong>Porto.</strong> Mon 28 to Wed 30 Dec, at The 6th Bridge Suites. The Ribeira, port cellars and the Dom Luís bridge. <a href="#porto">See the plan</a>' }
     };
     var HI = [['uk', '#f7939a'], ['es', '#f6c15c'], ['pt', '#86c8f5'], ['my', '#f5c451'], ['qa', '#f5c451']];
     var LEGS = [
@@ -2015,7 +2015,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['Lumen Hotel Lisbon, 26 to 28 Dec (prepaid)',     'hotels',  'GBP', true, '377.56'],
         ['Lisbon city tax, paid at the hotel',            'hotels',  'EUR', false, '32'],
         ['CP Alfa Pendular Lisbon to Porto, 28 Dec',       'transport','EUR', true, '142.80'],
-        ['Porto hotel, 28 to 30 Dec',                      'hotels',  'EUR', false],
+        ['The 6th Bridge Suites Porto, 28 to 30 Dec (prepaid, incl. city tax)', 'hotels', 'EUR', true, '488'],
         ['Ryanair FR520 Porto to London Stansted, 30 Dec (with bags)', 'flights', 'EUR', true, '686.66'],
         ['Coach Stansted to Stratford, 30 Dec',            'transport','GBP', false],
         ['London Docklands hotel, 30 Dec to 2 Jan',        'hotels',  'GBP', true, '433'],
@@ -2025,7 +2025,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['UK ETA for each traveller',                      'other',   'GBP', false],
         ['Travel insurance',                               'other',   'MYR', false]
       ].map(function(r, i){ return { id:'d' + i, item:r[0], cat:r[1], cur:r[2], amt:r[4] || '', paid:r[3] }; }),
-      v: 10
+      v: 11
     };
   }
 
@@ -2115,6 +2115,11 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
     var lh = state.rows.filter(function(r){ return /^London hotel, 30 Dec to 2 Jan/.test(r.item) && r.amt === ''; })[0];
     if (lh) { lh.item = 'London Docklands hotel, 30 Dec to 2 Jan'; lh.cur = 'GBP'; lh.amt = '433'; lh.paid = true; }
     state.v = 10;
+  }
+  if (state.v < 11) {
+    var ph = state.rows.filter(function(r){ return /^Porto hotel, 28 to 30 Dec/.test(r.item) && r.amt === ''; })[0];
+    if (ph) { ph.item = 'The 6th Bridge Suites Porto, 28 to 30 Dec (prepaid, incl. city tax)'; ph.cur = 'EUR'; ph.amt = '488'; ph.paid = true; }
+    state.v = 11;
   }
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }

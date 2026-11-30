@@ -539,11 +539,11 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
 <section aria-labelledby="deadline-h" style="gap:14px">
   <div class="deadline">
     <div>
-      <p class="kicker">Next deadline</p>
-      <h2 id="deadline-h">New Year's Eve fireworks tickets</h2>
+      <p class="kicker">Next to book</p>
+      <h2 id="deadline-h">Porto hotel, Porto to London flight, New Year hotel</h2>
     </div>
-    <div class="when" id="sale-count">Fri 20 Nov, 12 noon</div>
-    <p style="grid-column:1 / -1">The final batch goes on sale on Friday 20 November at 12 noon. One person can buy up to four, which covers everyone. Nobody gets into the riverside viewing areas without one. <a href="https://www.london.gov.uk/NYE">Ticket page</a></p>
+    <div class="when" id="sale-count">Book soon</div>
+    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. Still open: the Porto hotel for 28 to 30 December, the train from Lisbon, the flight from Porto on 30 December, and the London hotel for New Year. Flights home were already priced high in late November. <a href="#to-book">See the list</a></p>
   </div>
 </section>
 
@@ -584,9 +584,9 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <h3>This week</h3>
       <ul class="todo">
         <li>
-          <input type="checkbox" id="c-nye">
-          <label for="c-nye"><span class="what">New Year's Eve fireworks tickets</span><span class="note">On sale Fri 20 Nov at 12 noon. £40 to £55 each, or £20 to £35 with a London billing postcode. Decide first whether your sister should come: the organisers advise against bringing young children, and under-16s need an adult.</span></label>
-          <span class="pill warn">20 Nov</span>
+          <input type="checkbox" id="c-nye2" checked>
+          <label for="c-nye2"><span class="what">New Year's Eve fireworks tickets</span><span class="note">Four London resident tickets, Red viewing area, entrance 5 (Victoria Embankment by Temple). £90.64 in total. E-tickets are in the Ticketmaster account and email. Bring proof of the London address on the night.</span></label>
+          <span class="pill ok">Booked</span>
         </li>
         <li>
           <input type="checkbox" id="c-eta">
@@ -1094,20 +1094,21 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
     <div class="extras">
       <div class="extra stay"><b>Stay · to book</b>Three nights, central. South Bank, Covent Garden or Westminster puts the fireworks within walking distance.</div>
       <div class="extra"><b>Taste</b>A proper roast dinner, afternoon tea, and grazing through Borough Market.</div>
-      <div class="extra"><b>No fireworks tickets?</b>You will not get near the river. Book a late restaurant table or a Thames dinner cruise, or watch the BBC broadcast together.</div>
+      <div class="extra stay"><b>Fireworks · booked</b>Red viewing area, entrance 5, on Victoria Embankment near Temple Place. Temple and Blackfriars are the nearest stations; check TfL on the day, as some stations close or run exit-only. Four e-tickets on one phone, so go in together.</div>
     </div>
     <div class="days">
       <article class="day" data-date="2026-12-31">
         <div class="date"><span class="dow">Thu</span><span class="num">31</span><span class="mon">Dec</span></div>
         <div class="day-body">
-          <div class="day-title"><h4>New Year's Eve</h4><span class="pill warn">Tickets needed</span></div>
+          <div class="day-title"><h4>New Year's Eve</h4><span class="pill ok">Red zone, entrance 5</span></div>
           <ul class="plan">
             <li><span class="slot">Morning</span><span class="txt">Tower Bridge and Borough Market.</span></li>
-            <li><span class="slot">Afternoon</span><span class="txt">Rest at the hotel and eat properly. The night is long, cold and spent standing outdoors.</span></li>
-            <li><span class="slot">20:00</span><span class="txt">Viewing areas open. Entry closes at 22:30 and there is no re-entry.</span></li>
-            <li><span class="slot">00:00</span><span class="txt">Fireworks at the London Eye. The event ends at about 00:30.</span></li>
+            <li><span class="slot">Afternoon</span><span class="txt">Rest at the hotel. Layer up with thermals.</span></li>
+            <li><span class="slot">18:30</span><span class="txt">A hot, early dinner around the Strand or Covent Garden, then the toilet before heading down.</span></li>
+            <li><span class="slot">21:00</span><span class="txt">In through entrance 5 on Victoria Embankment by Temple. Gates open at 20:00 and entry closes at 22:30, with no re-entry. Once inside, walk west along the river towards Waterloo Bridge and the London Eye for a closer view.</span></li>
+            <li><span class="slot">00:00</span><span class="txt">Big Ben strikes twelve and the fireworks go up around the London Eye. The event ends at about 00:30. Leave slowly with the crowd.</span></li>
           </ul>
-          <p class="heads"><b>Wear everything.</b> Thermals, hat, gloves and a flask of something hot. It is four hours of standing by a river in winter.</p>
+          <p class="heads"><b>Wear everything:</b> thermals, a hat over the ears, gloves, a scarf, warm waterproof shoes and hand warmers. <b>At the gate:</b> these are London resident tickets, so bring proof of the London address.</p>
         </div>
       </article>
 
@@ -1385,7 +1386,6 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
       $('cd-big').textContent = 'Home again';
       $('cd-label').textContent = 'Sixteen days, three cities, one very good Christmas.';
     }
-    $('sale-count').textContent = now < SALE ? 'On sale in ' + span(SALE - now) : (now < NYE ? 'On sale now' : 'Sale closed');
     $('nye-count').textContent = now < NYE ? 'In ' + span(NYE - now) : 'Happy New Year';
     clocks(now);
   }
@@ -1731,13 +1731,13 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['Porto hotel, 28 to 30 Dec',                      'hotels',  'EUR', false],
         ['Flight Porto to London, 30 Dec',                 'flights', 'GBP', false],
         ['London hotel, 30 Dec to 2 Jan',                  'hotels',  'GBP', false],
-        ["New Year's Eve fireworks tickets",               'tickets', 'GBP', false],
+        ["New Year's Eve fireworks tickets (Red zone)",    'tickets', 'GBP', true, '90.64'],
         ['Sagrada Família tickets',                        'tickets', 'EUR', false],
         ['Montserrat day trip tickets',                    'tickets', 'EUR', false],
         ['UK ETA for each traveller',                      'other',   'GBP', false],
         ['Travel insurance',                               'other',   'MYR', false]
       ].map(function(r, i){ return { id:'d' + i, item:r[0], cat:r[1], cur:r[2], amt:r[4] || '', paid:r[3] }; }),
-      v: 6
+      v: 7
     };
   }
 
@@ -1802,6 +1802,11 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
     var fl = at(/^Flight Lisbon to London, 30 Dec/);
     if (fl >= 0 && state.rows[fl].amt === '') { state.rows[fl].item = 'Flight Porto to London, 30 Dec'; }
     state.v = 6;
+  }
+  if (state.v < 7) {
+    var ny = state.rows.filter(function(r){ return /New Year's Eve fireworks/.test(r.item) && r.amt === ''; })[0];
+    if (ny) { ny.item = "New Year's Eve fireworks tickets (Red zone)"; ny.cur = 'GBP'; ny.amt = '90.64'; ny.paid = true; }
+    state.v = 7;
   }
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }

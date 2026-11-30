@@ -407,6 +407,105 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   .day,.pass,.group,.moment,.cost-list{break-inside:avoid}
   .cost-foot,.cost-del,.cost-rates .cost-status{display:none}
 }
+
+/* Sight photos: one scrolling strip per stop, a viewer, and photo moments */
+.sights{display:flex;flex-direction:column;gap:8px}
+.sights-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sights-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.sights-ctl{display:flex;gap:6px}
+.sn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .2s,background .2s}
+.sn:hover{border-color:var(--c)}
+.sn:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.sn svg{width:16px;height:16px;fill:currentColor}
+.sn.play .i-play{display:none}
+.sights.paused .sn.play .i-play{display:block}
+.sights.paused .sn.play .i-pause{display:none}
+.sights-track{--h:290px;position:relative;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:12px;padding:0}
+.sights-track::-webkit-scrollbar{display:none}
+.sights-track:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.sight{position:relative;flex:0 0 auto;margin:0;height:var(--h);width:calc(var(--h) * var(--ar));max-width:84vw;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:var(--bg);isolation:isolate}
+.sight-open{all:unset;display:block;position:absolute;inset:0;cursor:zoom-in;border-radius:12px}
+.sight-open:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+.sight img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .7s ease}
+.sight img.ld{opacity:1}
+.sights.on-screen .sight.in-view img.ld{animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.1) translate(-1.6%,-1.2%)}}
+.sight figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 14px 12px;color:#fff;
+  background:linear-gradient(to top,rgba(5,9,18,.9),rgba(5,9,18,.55) 55%,rgba(5,9,18,0));display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.s-day{align-self:flex-start;font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:#fff;
+  background:color-mix(in srgb,var(--c) 55%,#000);padding:2px 8px;border-radius:999px;margin-bottom:2px}
+.sight figcaption b{font-family:var(--display);font-weight:600;font-size:1.14rem;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.s-tip{font-size:.83rem;line-height:1.35;color:rgba(255,255,255,.9);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s-zoom{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(5,9,18,.55);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.s-zoom svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.sight-open:hover .s-zoom,.sight-open:focus-visible .s-zoom{opacity:1}
+@media (hover:none){.s-zoom{opacity:.85}}
+.sights-foot{display:flex;align-items:center;gap:12px;min-height:20px}
+.sights-dots{display:flex;flex-wrap:wrap}
+.sights-dots button{all:unset;cursor:pointer;width:20px;height:20px;display:grid;place-items:center}
+.sights-dots button::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
+.sights-dots button.on::before{width:16px;background:var(--c)}
+.sights-dots button:focus-visible{outline:2px solid var(--c);outline-offset:-2px;border-radius:6px}
+.sights-prog{margin-left:auto;width:120px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.sights-prog i{display:block;height:100%;width:0;background:var(--c)}
+.sights-prog.tick i{animation:prog var(--dur,5s) linear forwards}
+.sights:not(.playing) .sights-prog{opacity:.4}
+@keyframes prog{to{width:100%}}
+@media (max-width:640px){.sights-track{--h:230px}.sights-prog{width:70px}}
+
+/* Photo moments */
+.moment{overflow:hidden;transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal-ready .moment:not(.shown){opacity:0;transform:translateY(18px)}
+.m-photo{all:unset;display:block;margin:-14px -16px 8px;aspect-ratio:16/9;overflow:hidden;cursor:zoom-in;background:var(--bg,#1c2433)}
+.m-photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .7s ease,transform 1.2s ease}
+.m-photo img.ld{opacity:1}
+@media (hover:hover){.moment:hover .m-photo img{transform:scale(1.07)}}
+.m-photo:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+
+/* Photo viewer */
+.lb{width:min(1080px,96vw);max-width:none;max-height:94vh;padding:0;border:0;border-radius:14px;background:#0b1120;color:#eef2fa;overflow:hidden}
+.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;animation:lbIn .25s ease}
+.lb::backdrop{background:rgba(4,7,15,.84);backdrop-filter:blur(3px)}
+@keyframes lbIn{from{opacity:0;transform:scale(.97)}}
+.lb-stage{position:relative;display:grid;place-items:center;background:#000;min-height:0;touch-action:pan-y}
+.lb-img{display:block;max-width:100%;max-height:72vh;object-fit:contain;opacity:0;transition:opacity .35s ease}
+.lb-img.ld{opacity:1}
+.lb-nav,.lb-close{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,16,30,.6);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb-nav:hover,.lb-close:hover{background:rgba(10,16,30,.85)}
+.lb-nav:focus-visible,.lb-close:focus-visible,.lb-go:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lb-nav svg,.lb-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lb-prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb-next{right:10px;top:50%;transform:translateY(-50%)}
+.lb-close{right:10px;top:10px}
+.lb-info{padding:14px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:end}
+.lb-meta{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#aab7d2}
+.lb-meta .s-day{margin:0}
+.lb-title{font-size:1.4rem}
+.lb-tip{margin:0;color:#d3dbea;font-size:.95rem}
+.lb-credit{margin:4px 0 0;font-size:.76rem;color:#8e9bb5}
+.lb-credit a{color:#a9cdfb}
+.lb-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lb-go{align-self:end;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.lb-go:hover{background:rgba(255,255,255,.1)}
+@media (max-width:640px){.lb-info{grid-template-columns:1fr}.lb-go{justify-self:start}.lb-img{max-height:60vh}.lb-title{font-size:1.2rem}}
+.day.flash{animation:dayflash 2s ease}
+@keyframes dayflash{0%,35%{outline:3px solid var(--c);outline-offset:6px}100%{outline:3px solid transparent;outline-offset:10px}}
+
+/* Photo credits */
+.credits summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.credits ul{margin-top:8px}
+.credits a{color:inherit}
+
+@media (prefers-reduced-motion:reduce){
+  .sight img,.m-photo img,.lb-img{transition:none}
+  .sights.on-screen .sight.in-view img.ld{animation:none}
+  .sights-prog.tick i{animation:none}
+  .moment{transition:none}
+  .reveal-ready .moment:not(.shown){opacity:1;transform:none}
+  .lb[open]{animation:none}
+  .day.flash{animation:none;outline:3px solid var(--c);outline-offset:6px}
+  @media (hover:hover){.moment:hover .m-photo img{transform:none}}
+}
 </style>
 </head>
 <body>
@@ -550,16 +649,16 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
 <!-- MOMENTS -->
 <section aria-labelledby="moments-h">
   <div class="sec-head">
-    <h2 id="moments-h">Six moments to look forward to</h2>
+    <h2 id="moments-h">Seven moments to look forward to</h2>
   </div>
   <div class="moments">
-    <article class="moment" style="--c:var(--london)"><span class="when">Sun 20 Dec · London</span><h3>Greenwich by river</h3><p>Cable car over the Thames, then the boat down to the Cutty Sark.</p></article>
-    <article class="moment" style="--c:var(--london)"><span class="when">Mon 21 Dec · London</span><h3>The West End after dark</h3><p>Christmas lights overhead and the big tree at Covent Garden.</p></article>
-    <article class="moment" style="--c:var(--barcelona)"><span class="when">Wed 23 Dec · Barcelona</span><h3>Inside the Sagrada Família</h3><p>Coloured light pouring through the stained glass.</p></article>
-    <article class="moment" style="--c:var(--barcelona)"><span class="when">Fri 25 Dec · Barcelona</span><h3>Christmas lunch by the sea</h3><p>A long table, then sunset over the harbour from Montjuïc.</p></article>
-    <article class="moment" style="--c:var(--lisbon)"><span class="when">Sun 27 Dec · Lisbon</span><h3>Sunset from Alfama</h3><p>Terracotta roofs tumbling down to the river from the Santa Luzia viewpoint.</p></article>
-    <article class="moment" style="--c:var(--porto)"><span class="when">Tue 29 Dec · Porto</span><h3>Port wine in Gaia</h3><p>Old cellars across the river, with the Ribeira lit up on the other bank.</p></article>
-    <article class="moment" style="--c:var(--london)"><span class="when">Thu 31 Dec · London</span><h3>Midnight on the Thames</h3><p>Big Ben strikes twelve and the London Eye lights up.</p></article>
+    <article class="moment" style="--c:var(--london);--bg:#1b2f48"><button type="button" class="m-photo" data-key="cutty" aria-label="Enlarge photo: Cutty Sark, Greenwich"><img src="img/cutty.jpg" alt="" width="960" height="721" loading="lazy" decoding="async"></button><span class="when">Sun 20 Dec · London</span><h3>Greenwich by river</h3><p>Cable car over the Thames, then the boat down to the Cutty Sark.</p></article>
+    <article class="moment" style="--c:var(--london);--bg:#434442"><button type="button" class="m-photo" data-key="covent" aria-label="Enlarge photo: Covent Garden"><img src="img/covent.jpg" alt="" width="960" height="745" loading="lazy" decoding="async"></button><span class="when">Mon 21 Dec · London</span><h3>The West End after dark</h3><p>Christmas lights overhead and the big tree at Covent Garden.</p></article>
+    <article class="moment" style="--c:var(--barcelona);--bg:#605f5d"><button type="button" class="m-photo" data-key="sagrada" aria-label="Enlarge photo: Sagrada Família"><img src="img/sagrada.jpg" alt="" width="687" height="1000" loading="lazy" decoding="async"></button><span class="when">Wed 23 Dec · Barcelona</span><h3>Inside the Sagrada Família</h3><p>Coloured light pouring through the stained glass.</p></article>
+    <article class="moment" style="--c:var(--barcelona);--bg:#515a64"><button type="button" class="m-photo" data-key="montjuic" aria-label="Enlarge photo: Over the city to Montjuïc"><img src="img/montjuic.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"></button><span class="when">Fri 25 Dec · Barcelona</span><h3>Christmas lunch by the sea</h3><p>A long table, then sunset over the harbour from Montjuïc.</p></article>
+    <article class="moment" style="--c:var(--lisbon);--bg:#4b4e4e"><button type="button" class="m-photo" data-key="alfama" aria-label="Enlarge photo: Alfama"><img src="img/alfama.jpg" alt="" width="960" height="539" loading="lazy" decoding="async"></button><span class="when">Sun 27 Dec · Lisbon</span><h3>Sunset from Alfama</h3><p>Terracotta roofs tumbling down to the river from the Santa Luzia viewpoint.</p></article>
+    <article class="moment" style="--c:var(--porto);--bg:#322f2c"><button type="button" class="m-photo" data-key="domluis" aria-label="Enlarge photo: Dom Luís I Bridge"><img src="img/domluis.jpg" alt="" width="960" height="731" loading="lazy" decoding="async"></button><span class="when">Tue 29 Dec · Porto</span><h3>Port wine in Gaia</h3><p>Old cellars across the river, with the Ribeira lit up on the other bank.</p></article>
+    <article class="moment" style="--c:var(--london);--bg:#3e4c5d"><button type="button" class="m-photo" data-key="eye" aria-label="Enlarge photo: The London Eye"><img src="img/eye.jpg" alt="" width="960" height="640" loading="lazy" decoding="async"></button><span class="when">Thu 31 Dec · London</span><h3>Midnight on the Thames</h3><p>Big Ben strikes twelve and the London Eye lights up.</p></article>
   </div>
 </section>
 
@@ -834,6 +933,26 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div><dt>Getting around</dt><dd>Tube and DLR, tap a bank card</dd></div>
       </dl>
     </header>
+    <div class="sights" aria-label="London sights in photos">
+      <div class="sights-top">
+        <span class="sights-label">In pictures · 7 sights</span>
+        <div class="sights-ctl">
+          <button type="button" class="sn prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="sn play" aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button type="button" class="sn next" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="sights-track" tabindex="0" role="group" aria-label="London photos. Use the arrow keys to move.">
+      <figure class="sight" data-key="cablecar" data-name="Cable car over the Thames" data-day="Sun 20 Dec" data-date="2026-12-20" data-place="London" data-tip="Ten minutes in a gondola from the Royal Docks, high over the river." data-credit="Nick Cooper" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:Emirates_Air_Line_towers_24_May_2012.jpg" style="--ar:1.488;--bg:#5b5f5f"><button type="button" class="sight-open" aria-label="Enlarge photo: Cable car over the Thames"><img src="img/cablecar.jpg" alt="Cable car over the Thames" width="960" height="645" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sun 20 Dec</span><b>Cable car over the Thames</b><span class="s-tip">Ten minutes in a gondola from the Royal Docks, high over the river.</span></figcaption></figure>
+      <figure class="sight" data-key="cutty" data-name="Cutty Sark, Greenwich" data-day="Sun 20 Dec" data-date="2026-12-20" data-place="London" data-tip="The last surviving tea clipper, at the end of the riverboat ride." data-credit="Ethan Doyle White" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg" style="--ar:1.331;--bg:#1b2f48"><button type="button" class="sight-open" aria-label="Enlarge photo: Cutty Sark, Greenwich"><img src="img/cutty.jpg" alt="Cutty Sark, Greenwich" width="960" height="721" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sun 20 Dec</span><b>Cutty Sark, Greenwich</b><span class="s-tip">The last surviving tea clipper, at the end of the riverboat ride.</span></figcaption></figure>
+      <figure class="sight" data-key="bigben" data-name="Big Ben and Parliament" data-day="Mon 21 Dec" data-date="2026-12-21" data-place="London" data-tip="Straight out of Westminster station. The same bell rings in the new year." data-credit="Christian David" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg" style="--ar:0.720;--bg:#515e6d"><button type="button" class="sight-open" aria-label="Enlarge photo: Big Ben and Parliament"><img src="img/bigben.jpg" alt="Big Ben and Parliament" width="562" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Mon 21 Dec</span><b>Big Ben and Parliament</b><span class="s-tip">Straight out of Westminster station. The same bell rings in the new year.</span></figcaption></figure>
+      <figure class="sight" data-key="abbey" data-name="Westminster Abbey" data-day="Mon 21 Dec" data-date="2026-12-21" data-place="London" data-tip="Where monarchs are crowned, across the square from Big Ben." data-credit="Antiquary" data-lic="CC BY 4.0" data-lic-url="https://creativecommons.org/licenses/by/4.0" data-file="https://commons.wikimedia.org/wiki/File:Westminster_Abbey%2C_Westminster.jpg" style="--ar:0.720;--bg:#4c545f"><button type="button" class="sight-open" aria-label="Enlarge photo: Westminster Abbey"><img src="img/abbey.jpg" alt="Westminster Abbey" width="497" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Mon 21 Dec</span><b>Westminster Abbey</b><span class="s-tip">Where monarchs are crowned, across the square from Big Ben.</span></figcaption></figure>
+      <figure class="sight" data-key="covent" data-name="Covent Garden" data-day="Mon 21 Dec" data-date="2026-12-21" data-place="London" data-tip="Old market halls for lunch, with the giant Christmas tree outside." data-credit="Diliff; crop by SilkTork" data-lic="CC BY 2.5" data-lic-url="https://creativecommons.org/licenses/by/2.5" data-file="https://commons.wikimedia.org/wiki/File:Covent_Garden_Interior_May_2006_crop.jpg" style="--ar:1.289;--bg:#434442"><button type="button" class="sight-open" aria-label="Enlarge photo: Covent Garden"><img src="img/covent.jpg" alt="Covent Garden" width="960" height="745" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Mon 21 Dec</span><b>Covent Garden</b><span class="s-tip">Old market halls for lunch, with the giant Christmas tree outside.</span></figcaption></figure>
+      <figure class="sight" data-key="britmus" data-name="British Museum" data-day="Mon 21 Dec" data-date="2026-12-21" data-place="London" data-tip="Free, warm and huge. The Rosetta Stone is on the ground floor." data-credit="Ham" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:British_Museum_from_NE_2.JPG" style="--ar:1.395;--bg:#464644"><button type="button" class="sight-open" aria-label="Enlarge photo: British Museum"><img src="img/britmus.jpg" alt="British Museum" width="960" height="688" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Mon 21 Dec</span><b>British Museum</b><span class="s-tip">Free, warm and huge. The Rosetta Stone is on the ground floor.</span></figcaption></figure>
+      <figure class="sight" data-key="regent" data-name="Regent Street" data-day="Mon 21 Dec" data-date="2026-12-21" data-place="London" data-tip="The curve of shops that gets the Christmas lights strung overhead." data-credit="aurélien." data-lic="CC BY-SA 2.0" data-lic-url="https://creativecommons.org/licenses/by-sa/2.0" data-file="https://commons.wikimedia.org/wiki/File:Regent_Street_2011-04-25.jpg" style="--ar:1.500;--bg:#474647"><button type="button" class="sight-open" aria-label="Enlarge photo: Regent Street"><img src="img/regent.jpg" alt="Regent Street" width="960" height="640" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Mon 21 Dec</span><b>Regent Street</b><span class="s-tip">The curve of shops that gets the Christmas lights strung overhead.</span></figcaption></figure>
+      </div>
+      <div class="sights-foot"><div class="sights-dots"></div><div class="sights-prog" aria-hidden="true"><i></i></div></div>
+    </div>
     <div class="extras">
       <div class="extra stay"><b>Stay · booked</b>London Docklands hotel by Canning Town station. Two nights, family room.</div>
       <div class="extra"><b>Taste</b>Fish and chips, mince pies, a hot chocolate at Covent Garden.</div>
@@ -900,6 +1019,27 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div><dt>Getting around</dt><dd>On foot, metro and short taxi rides</dd></div>
       </dl>
     </header>
+    <div class="sights" aria-label="Barcelona sights in photos">
+      <div class="sights-top">
+        <span class="sights-label">In pictures · 8 sights</span>
+        <div class="sights-ctl">
+          <button type="button" class="sn prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="sn play" aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button type="button" class="sn next" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="sights-track" tabindex="0" role="group" aria-label="Barcelona photos. Use the arrow keys to move.">
+      <figure class="sight" data-key="sagrada" data-name="Sagrada Família" data-day="Wed 23 Dec" data-date="2026-12-23" data-place="Barcelona" data-tip="Gaudí&#x27;s basilica, still being built more than 140 years on." data-credit="Canaan" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg" style="--ar:0.720;--bg:#605f5d"><button type="button" class="sight-open" aria-label="Enlarge photo: Sagrada Família"><img src="img/sagrada.jpg" alt="Sagrada Família" width="687" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Wed 23 Dec</span><b>Sagrada Família</b><span class="s-tip">Gaudí&#x27;s basilica, still being built more than 140 years on.</span></figcaption></figure>
+      <figure class="sight" data-key="guell" data-name="Park Güell" data-day="Wed 23 Dec" data-date="2026-12-23" data-place="Barcelona" data-tip="Mosaic terraces and gingerbread gatehouses above the city." data-credit="essetefano" data-lic="CC BY 3.0" data-lic-url="https://creativecommons.org/licenses/by/3.0" data-file="https://commons.wikimedia.org/wiki/File:Parc_guell_-_panoramio.jpg" style="--ar:1.333;--bg:#414548"><button type="button" class="sight-open" aria-label="Enlarge photo: Park Güell"><img src="img/guell.jpg" alt="Park Güell" width="960" height="720" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Wed 23 Dec</span><b>Park Güell</b><span class="s-tip">Mosaic terraces and gingerbread gatehouses above the city.</span></figcaption></figure>
+      <figure class="sight" data-key="batllo" data-name="Casa Batlló" data-day="Wed 23 Dec" data-date="2026-12-23" data-place="Barcelona" data-tip="The house of bones and dragon scales on Passeig de Gràcia." data-credit="ChristianSchd" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:Casa_Batllo_Overview_Barcelona_Spain_cut.jpg" style="--ar:0.811;--bg:#434442"><button type="button" class="sight-open" aria-label="Enlarge photo: Casa Batlló"><img src="img/batllo.jpg" alt="Casa Batlló" width="811" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Wed 23 Dec</span><b>Casa Batlló</b><span class="s-tip">The house of bones and dragon scales on Passeig de Gràcia.</span></figcaption></figure>
+      <figure class="sight" data-key="pedrera" data-name="La Pedrera" data-day="Wed 23 Dec" data-date="2026-12-23" data-place="Barcelona" data-tip="Gaudí&#x27;s wave of stone, a few blocks up the same avenue." data-credit="Thomas Ledl" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:Casa_Mil%C3%A0%2C_general_view.jpg" style="--ar:1.283;--bg:#4b5155"><button type="button" class="sight-open" aria-label="Enlarge photo: La Pedrera"><img src="img/pedrera.jpg" alt="La Pedrera" width="960" height="748" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Wed 23 Dec</span><b>La Pedrera</b><span class="s-tip">Gaudí&#x27;s wave of stone, a few blocks up the same avenue.</span></figcaption></figure>
+      <figure class="sight" data-key="cathedral" data-name="Barcelona Cathedral" data-day="Wed 23 Dec" data-date="2026-12-23" data-place="Barcelona" data-tip="The Santa Llúcia Christmas market fills the square in front." data-credit="Fernando" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:Barcelona_Cathedral_Saint_Eulalia.jpg" style="--ar:0.720;--bg:#5d6066"><button type="button" class="sight-open" aria-label="Enlarge photo: Barcelona Cathedral"><img src="img/cathedral.jpg" alt="Barcelona Cathedral" width="667" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Wed 23 Dec</span><b>Barcelona Cathedral</b><span class="s-tip">The Santa Llúcia Christmas market fills the square in front.</span></figcaption></figure>
+      <figure class="sight" data-key="gothic" data-name="The Gothic Quarter" data-day="Wed 23 Dec" data-date="2026-12-23" data-place="Barcelona" data-tip="Carrer del Bisbe and its little bridge, on the way to tapas in El Born." data-credit="Llull" data-lic="CC BY-SA 2.0" data-lic-url="https://creativecommons.org/licenses/by-sa/2.0" data-file="https://commons.wikimedia.org/wiki/File:Barcelona_-_Carrer_del_Bisbe.jpg" style="--ar:0.726;--bg:#4b4241"><button type="button" class="sight-open" aria-label="Enlarge photo: The Gothic Quarter"><img src="img/gothic.jpg" alt="The Gothic Quarter" width="726" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Wed 23 Dec</span><b>The Gothic Quarter</b><span class="s-tip">Carrer del Bisbe and its little bridge, on the way to tapas in El Born.</span></figcaption></figure>
+      <figure class="sight" data-key="montserrat" data-name="Montserrat" data-day="Thu 24 Dec" data-date="2026-12-24" data-place="Barcelona" data-tip="The monastery tucked into the jagged peaks, an hour from the city." data-credit="Bernard Gagnon" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:Abbey_of_Montserrat_02.jpg" style="--ar:1.450;--bg:#4e4f4a"><button type="button" class="sight-open" aria-label="Enlarge photo: Montserrat"><img src="img/montserrat.jpg" alt="Montserrat" width="960" height="662" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Thu 24 Dec</span><b>Montserrat</b><span class="s-tip">The monastery tucked into the jagged peaks, an hour from the city.</span></figcaption></figure>
+      <figure class="sight" data-key="montjuic" data-name="Over the city to Montjuïc" data-day="Fri 25 Dec" data-date="2026-12-25" data-place="Barcelona" data-tip="The hill above the harbour, for sunset on Christmas Day." data-credit="Fabio Alessandro Locati" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:Fale_-_Spain_-_Barcelona_-_8.jpg" style="--ar:1.333;--bg:#515a64"><button type="button" class="sight-open" aria-label="Enlarge photo: Over the city to Montjuïc"><img src="img/montjuic.jpg" alt="Over the city to Montjuïc" width="960" height="720" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Fri 25 Dec</span><b>Over the city to Montjuïc</b><span class="s-tip">The hill above the harbour, for sunset on Christmas Day.</span></figcaption></figure>
+      </div>
+      <div class="sights-foot"><div class="sights-dots"></div><div class="sights-prog" aria-hidden="true"><i></i></div></div>
+    </div>
     <div class="extras">
       <div class="extra stay"><b>Stay · booked</b>INNSiDE Barcelona Apolo on Avinguda del Paral·lel, at the edge of the old town. Connecting rooms, room only. Check-in from 3pm, check-out by noon. Paral·lel and Poble Sec metro stations are close by, and Plaça d'Espanya is two stops on line 3.</div>
       <div class="extra"><b>Taste</b>Pa amb tomàquet, patatas bravas, churros with thick hot chocolate, and turrón at Christmas.</div>
@@ -980,6 +1120,27 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div><dt>Getting around</dt><dd>Metro and cheap taxis for the hills</dd></div>
       </dl>
     </header>
+    <div class="sights" aria-label="Lisbon sights in photos">
+      <div class="sights-top">
+        <span class="sights-label">In pictures · 8 sights</span>
+        <div class="sights-ctl">
+          <button type="button" class="sn prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="sn play" aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button type="button" class="sn next" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="sights-track" tabindex="0" role="group" aria-label="Lisbon photos. Use the arrow keys to move.">
+      <figure class="sight" data-key="comercio" data-name="Praça do Comércio" data-day="Sat 26 Dec" data-date="2026-12-26" data-place="Lisbon" data-tip="The riverside square and its triumphal arch, lit for Christmas." data-credit="Berthold Werner" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:Lisbon_Pra%C3%A7a_do_Com%C3%A9rcio_BW_2018-10-03_13-33-44_s.jpg" style="--ar:0.746;--bg:#545f6b"><button type="button" class="sight-open" aria-label="Enlarge photo: Praça do Comércio"><img src="img/comercio.jpg" alt="Praça do Comércio" width="746" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sat 26 Dec</span><b>Praça do Comércio</b><span class="s-tip">The riverside square and its triumphal arch, lit for Christmas.</span></figcaption></figure>
+      <figure class="sight" data-key="santajusta" data-name="Santa Justa Lift" data-day="Sat 26 Dec" data-date="2026-12-26" data-place="Lisbon" data-tip="An iron lift from 1902 between the Baixa and Chiado." data-credit="Dicklyon" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:Elevador_de_Santa_Justa_from_Rua_de_Santa_Justa.jpg" style="--ar:0.720;--bg:#3e3e40"><button type="button" class="sight-open" aria-label="Enlarge photo: Santa Justa Lift"><img src="img/santajusta.jpg" alt="Santa Justa Lift" width="511" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sat 26 Dec</span><b>Santa Justa Lift</b><span class="s-tip">An iron lift from 1902 between the Baixa and Chiado.</span></figcaption></figure>
+      <figure class="sight" data-key="chiado" data-name="Chiado" data-day="Sat 26 Dec" data-date="2026-12-26" data-place="Lisbon" data-tip="Old cafés and wave-patterned pavements for dinner on the first night." data-credit="Luca Galuzzi" data-lic="CC BY-SA 2.5" data-lic-url="https://creativecommons.org/licenses/by-sa/2.5" data-file="https://commons.wikimedia.org/wiki/File:Lisbon_10064_Lisboa_Pra%C3%A7a_Lu%C3%ADs_de_Cam%C3%B5es_2006_Luca_Galuzzi_%28cropped%29.jpg" style="--ar:1.600;--bg:#656159"><button type="button" class="sight-open" aria-label="Enlarge photo: Chiado"><img src="img/chiado.jpg" alt="Chiado" width="960" height="527" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sat 26 Dec</span><b>Chiado</b><span class="s-tip">Old cafés and wave-patterned pavements for dinner on the first night.</span></figcaption></figure>
+      <figure class="sight" data-key="jeronimos" data-name="Jerónimos Monastery" data-day="Sun 27 Dec" data-date="2026-12-27" data-place="Lisbon" data-tip="Lace-like stone, first thing in the morning before the queue." data-credit="Holger Uwe Schmitt" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg" style="--ar:1.600;--bg:#314a6d"><button type="button" class="sight-open" aria-label="Enlarge photo: Jerónimos Monastery"><img src="img/jeronimos.jpg" alt="Jerónimos Monastery" width="960" height="577" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sun 27 Dec</span><b>Jerónimos Monastery</b><span class="s-tip">Lace-like stone, first thing in the morning before the queue.</span></figcaption></figure>
+      <figure class="sight" data-key="belem" data-name="Belém Tower" data-day="Sun 27 Dec" data-date="2026-12-27" data-place="Lisbon" data-tip="The little river fortress the explorers sailed past." data-credit="Alvesgaspar" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg" style="--ar:1.048;--bg:#565e63"><button type="button" class="sight-open" aria-label="Enlarge photo: Belém Tower"><img src="img/belem.jpg" alt="Belém Tower" width="960" height="916" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sun 27 Dec</span><b>Belém Tower</b><span class="s-tip">The little river fortress the explorers sailed past.</span></figcaption></figure>
+      <figure class="sight" data-key="discoveries" data-name="Monument to the Discoveries" data-day="Sun 27 Dec" data-date="2026-12-27" data-place="Lisbon" data-tip="A stone prow of navigators facing the Tagus." data-credit="Alvesgaspar" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg" style="--ar:1.026;--bg:#636466"><button type="button" class="sight-open" aria-label="Enlarge photo: Monument to the Discoveries"><img src="img/discoveries.jpg" alt="Monument to the Discoveries" width="960" height="936" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sun 27 Dec</span><b>Monument to the Discoveries</b><span class="s-tip">A stone prow of navigators facing the Tagus.</span></figcaption></figure>
+      <figure class="sight" data-key="castle" data-name="São Jorge Castle" data-day="Sun 27 Dec" data-date="2026-12-27" data-place="Lisbon" data-tip="Castle walls on the highest hill, with the whole city below." data-credit="author named on the file page" data-lic="CC BY-SA 2.0" data-lic-url="https://creativecommons.org/licenses/by-sa/2.0" data-file="https://commons.wikimedia.org/wiki/File:Castelo_Sao_Jorge_Lisboa_1.JPG" style="--ar:0.750;--bg:#565853"><button type="button" class="sight-open" aria-label="Enlarge photo: São Jorge Castle"><img src="img/castle.jpg" alt="São Jorge Castle" width="394" height="525" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sun 27 Dec</span><b>São Jorge Castle</b><span class="s-tip">Castle walls on the highest hill, with the whole city below.</span></figcaption></figure>
+      <figure class="sight" data-key="alfama" data-name="Alfama" data-day="Sun 27 Dec" data-date="2026-12-27" data-place="Lisbon" data-tip="Terracotta roofs tumbling to the river. Sunset, then fado." data-credit="Arne Müseler" data-lic="CC BY-SA 3.0 DE" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" data-file="https://commons.wikimedia.org/wiki/File:Lisbon_alfalma.jpg" style="--ar:1.600;--bg:#4b4e4e"><button type="button" class="sight-open" aria-label="Enlarge photo: Alfama"><img src="img/alfama.jpg" alt="Alfama" width="960" height="539" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Sun 27 Dec</span><b>Alfama</b><span class="s-tip">Terracotta roofs tumbling to the river. Sunset, then fado.</span></figcaption></figure>
+      </div>
+      <div class="sights-foot"><div class="sights-dots"></div><div class="sights-prog" aria-hidden="true"><i></i></div></div>
+    </div>
     <div class="extras">
       <div class="extra stay"><b>Stay · booked</b>Lumen Hotel &amp; the Lisbon Light Show, near Picoas metro, north of Avenida da Liberdade. Two Deluxe Twin Rooms, room only. Check-in from 3pm, check-out by noon. A rooftop pool and bar, and a light show in the garden every evening. Baixa is a 10 to 15 minute taxi, or the metro with a change at Marquês de Pombal.</div>
       <div class="extra"><b>Taste</b>Pastéis de nata warm with cinnamon, bacalhau à Brás, seafood rice. Breakfast at a pastelaria near the hotel.</div>
@@ -1030,6 +1191,25 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div><dt>Getting around</dt><dd>On foot, metro and taxis for the hills</dd></div>
       </dl>
     </header>
+    <div class="sights" aria-label="Porto sights in photos">
+      <div class="sights-top">
+        <span class="sights-label">In pictures · 6 sights</span>
+        <div class="sights-ctl">
+          <button type="button" class="sn prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="sn play" aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button type="button" class="sn next" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="sights-track" tabindex="0" role="group" aria-label="Porto photos. Use the arrow keys to move.">
+      <figure class="sight" data-key="saobento" data-name="São Bento station" data-day="Mon 28 Dec" data-date="2026-12-28" data-place="Porto" data-tip="A station hall lined with 20,000 blue-and-white tiles." data-credit="HombreDHojalata" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Porto_-_S%C3%A3o_Bento.JPG" style="--ar:1.343;--bg:#51545a"><button type="button" class="sight-open" aria-label="Enlarge photo: São Bento station"><img src="img/saobento.jpg" alt="São Bento station" width="960" height="715" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Mon 28 Dec</span><b>São Bento station</b><span class="s-tip">A station hall lined with 20,000 blue-and-white tiles.</span></figcaption></figure>
+      <figure class="sight" data-key="ribeira" data-name="The Ribeira" data-day="Mon 28 Dec" data-date="2026-12-28" data-place="Porto" data-tip="Coloured houses stacked along the riverfront." data-credit="Alvesgaspar" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:Porto_July_2014-34a.jpg" style="--ar:1.517;--bg:#5d5b59"><button type="button" class="sight-open" aria-label="Enlarge photo: The Ribeira"><img src="img/ribeira.jpg" alt="The Ribeira" width="960" height="633" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Mon 28 Dec</span><b>The Ribeira</b><span class="s-tip">Coloured houses stacked along the riverfront.</span></figcaption></figure>
+      <figure class="sight" data-key="domluis" data-name="Dom Luís I Bridge" data-day="Mon 28 Dec" data-date="2026-12-28" data-place="Porto" data-tip="The great iron arch to walk across to Gaia in the evening." data-credit="Deensel" data-lic="CC BY 2.0" data-lic-url="https://creativecommons.org/licenses/by/2.0" data-file="https://commons.wikimedia.org/wiki/File:Dom_Lu%C3%ADs_I_Bridge_%2836961760686%29.jpg" style="--ar:1.313;--bg:#322f2c"><button type="button" class="sight-open" aria-label="Enlarge photo: Dom Luís I Bridge"><img src="img/domluis.jpg" alt="Dom Luís I Bridge" width="960" height="731" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Mon 28 Dec</span><b>Dom Luís I Bridge</b><span class="s-tip">The great iron arch to walk across to Gaia in the evening.</span></figcaption></figure>
+      <figure class="sight" data-key="gaia" data-name="Serra do Pilar, Gaia" data-day="Mon 28 Dec" data-date="2026-12-28" data-place="Porto" data-tip="The hilltop monastery at the Gaia end of the bridge, with the classic view back over Porto." data-credit="xiquinhosilva" data-lic="CC BY 2.0" data-lic-url="https://creativecommons.org/licenses/by/2.0" data-file="https://commons.wikimedia.org/wiki/File:86922-Porto_%2848640131006%29.jpg" style="--ar:1.500;--bg:#53504c"><button type="button" class="sight-open" aria-label="Enlarge photo: Serra do Pilar, Gaia"><img src="img/gaia.jpg" alt="Serra do Pilar, Gaia" width="960" height="640" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Mon 28 Dec</span><b>Serra do Pilar, Gaia</b><span class="s-tip">The hilltop monastery at the Gaia end of the bridge, with the classic view back over Porto.</span></figcaption></figure>
+      <figure class="sight" data-key="lello" data-name="Livraria Lello" data-day="Tue 29 Dec" data-date="2026-12-29" data-place="Porto" data-tip="The bookshop with the twisting red staircase. Timed tickets." data-credit="Bene Riobó" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:Livraria_Lello%2C_Porto.jpg" style="--ar:0.720;--bg:#413e43"><button type="button" class="sight-open" aria-label="Enlarge photo: Livraria Lello"><img src="img/lello.jpg" alt="Livraria Lello" width="667" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Tue 29 Dec</span><b>Livraria Lello</b><span class="s-tip">The bookshop with the twisting red staircase. Timed tickets.</span></figcaption></figure>
+      <figure class="sight" data-key="clerigos" data-name="Clérigos Tower" data-day="Tue 29 Dec" data-date="2026-12-29" data-place="Porto" data-tip="Climb the bell tower for the rooftops and the river." data-credit="Diego Delso" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:Torre_de_los_Cl%C3%A9rigos%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_01.JPG" style="--ar:0.720;--bg:#40536a"><button type="button" class="sight-open" aria-label="Enlarge photo: Clérigos Tower"><img src="img/clerigos.jpg" alt="Clérigos Tower" width="510" height="1000" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Tue 29 Dec</span><b>Clérigos Tower</b><span class="s-tip">Climb the bell tower for the rooftops and the river.</span></figcaption></figure>
+      </div>
+      <div class="sights-foot"><div class="sights-dots"></div><div class="sights-prog" aria-hidden="true"><i></i></div></div>
+    </div>
     <div class="extras">
       <div class="extra stay"><b>Stay · to book</b>Two nights near Ribeira, Baixa or São Bento station, so the riverfront and the sights are walkable.</div>
       <div class="extra"><b>Taste</b>A francesinha (the famous layered sandwich in sauce), grilled sardines, and a glass of tawny port.</div>
@@ -1091,6 +1271,23 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div><dt>Getting home</dt><dd>Tube runs through the night</dd></div>
       </dl>
     </header>
+    <div class="sights" aria-label="New Year in London sights in photos">
+      <div class="sights-top">
+        <span class="sights-label">In pictures · 4 sights</span>
+        <div class="sights-ctl">
+          <button type="button" class="sn prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="sn play" aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button type="button" class="sn next" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="sights-track" tabindex="0" role="group" aria-label="New Year in London photos. Use the arrow keys to move.">
+      <figure class="sight" data-key="towerbridge" data-name="Tower Bridge" data-day="Thu 31 Dec" data-date="2026-12-31" data-place="New Year in London" data-tip="A morning walk across the river on New Year&#x27;s Eve." data-credit="Fuzzypiggy" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg" style="--ar:1.500;--bg:#352e37"><button type="button" class="sight-open" aria-label="Enlarge photo: Tower Bridge"><img src="img/towerbridge.jpg" alt="Tower Bridge" width="960" height="640" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Thu 31 Dec</span><b>Tower Bridge</b><span class="s-tip">A morning walk across the river on New Year&#x27;s Eve.</span></figcaption></figure>
+      <figure class="sight" data-key="borough" data-name="Borough Market" data-day="Thu 31 Dec" data-date="2026-12-31" data-place="New Year in London" data-tip="Graze through the stalls for lunch." data-credit="Øyvind Holmstad" data-lic="CC BY-SA 4.0" data-lic-url="https://creativecommons.org/licenses/by-sa/4.0" data-file="https://commons.wikimedia.org/wiki/File:London_2018_March_IMG_0663.jpg" style="--ar:1.500;--bg:#30302e"><button type="button" class="sight-open" aria-label="Enlarge photo: Borough Market"><img src="img/borough.jpg" alt="Borough Market" width="960" height="640" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Thu 31 Dec</span><b>Borough Market</b><span class="s-tip">Graze through the stalls for lunch.</span></figcaption></figure>
+      <figure class="sight" data-key="eye" data-name="The London Eye" data-day="Thu 31 Dec" data-date="2026-12-31" data-place="New Year in London" data-tip="Centre stage at midnight, when the fireworks go up around it." data-credit="Khamtran" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG" style="--ar:1.500;--bg:#3e4c5d"><button type="button" class="sight-open" aria-label="Enlarge photo: The London Eye"><img src="img/eye.jpg" alt="The London Eye" width="960" height="640" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Thu 31 Dec</span><b>The London Eye</b><span class="s-tip">Centre stage at midnight, when the fireworks go up around it.</span></figcaption></figure>
+      <figure class="sight" data-key="trafalgar" data-name="Trafalgar Square" data-day="Fri 1 Jan" data-date="2027-01-01" data-place="New Year in London" data-tip="Close to the New Year&#x27;s Day Parade route down to Parliament Square." data-credit="Diliff" data-lic="CC BY-SA 3.0" data-lic-url="https://creativecommons.org/licenses/by-sa/3.0" data-file="https://commons.wikimedia.org/wiki/File:Trafalgar_Square%2C_London_2_-_Jun_2009.jpg" style="--ar:1.512;--bg:#5e6062"><button type="button" class="sight-open" aria-label="Enlarge photo: Trafalgar Square"><img src="img/trafalgar.jpg" alt="Trafalgar Square" width="960" height="635" loading="lazy" decoding="async"><span class="s-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" stroke-linecap="round"/></svg></span></button><figcaption><span class="s-day">Fri 1 Jan</span><b>Trafalgar Square</b><span class="s-tip">Close to the New Year&#x27;s Day Parade route down to Parliament Square.</span></figcaption></figure>
+      </div>
+      <div class="sights-foot"><div class="sights-dots"></div><div class="sights-prog" aria-hidden="true"><i></i></div></div>
+    </div>
     <div class="extras">
       <div class="extra stay"><b>Stay · to book</b>Three nights, central. South Bank, Covent Garden or Westminster puts the fireworks within walking distance.</div>
       <div class="extra"><b>Taste</b>A proper roast dinner, afternoon tea, and grazing through Borough Market.</div>
@@ -1286,7 +1483,65 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
     <li><a href="https://www.timeout.pt/lisboa/pt/noticias/torre-de-belem-reabre-a-26-de-maio-e-com-novo-modelo-para-as-visitas-052026">Time Out Lisboa: Belém Tower reopening</a></li>
     <li><a href="https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta">GOV.UK: apply for a UK ETA</a></li>
   </ul>
+  <details class="credits">
+    <summary>Photo credits (33)</summary>
+    <p>Sight photos come from Wikimedia Commons under Creative Commons licences. They have been resized, and are cropped to fit on the page.</p>
+    <ul>
+      <li>Cable car over the Thames: Nick Cooper, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Emirates_Air_Line_towers_24_May_2012.jpg">Wikimedia Commons</a></li>
+      <li>Cutty Sark, Greenwich: Ethan Doyle White, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg">Wikimedia Commons</a></li>
+      <li>Big Ben and Parliament: Christian David, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg">Wikimedia Commons</a></li>
+      <li>Westminster Abbey: Antiquary, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Westminster_Abbey%2C_Westminster.jpg">Wikimedia Commons</a></li>
+      <li>Covent Garden: Diliff; crop by SilkTork, <a href="https://creativecommons.org/licenses/by/2.5">CC BY 2.5</a>, via <a href="https://commons.wikimedia.org/wiki/File:Covent_Garden_Interior_May_2006_crop.jpg">Wikimedia Commons</a></li>
+      <li>British Museum: Ham, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:British_Museum_from_NE_2.JPG">Wikimedia Commons</a></li>
+      <li>Regent Street: aurélien., <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Regent_Street_2011-04-25.jpg">Wikimedia Commons</a></li>
+      <li>Sagrada Família: Canaan, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg">Wikimedia Commons</a></li>
+      <li>Park Güell: essetefano, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Parc_guell_-_panoramio.jpg">Wikimedia Commons</a></li>
+      <li>Casa Batlló: ChristianSchd, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Casa_Batllo_Overview_Barcelona_Spain_cut.jpg">Wikimedia Commons</a></li>
+      <li>La Pedrera: Thomas Ledl, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Casa_Mil%C3%A0%2C_general_view.jpg">Wikimedia Commons</a></li>
+      <li>Barcelona Cathedral: Fernando, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Barcelona_Cathedral_Saint_Eulalia.jpg">Wikimedia Commons</a></li>
+      <li>The Gothic Quarter: Llull, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Barcelona_-_Carrer_del_Bisbe.jpg">Wikimedia Commons</a></li>
+      <li>Montserrat: Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Abbey_of_Montserrat_02.jpg">Wikimedia Commons</a></li>
+      <li>Over the city to Montjuïc: Fabio Alessandro Locati, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Fale_-_Spain_-_Barcelona_-_8.jpg">Wikimedia Commons</a></li>
+      <li>Praça do Comércio: Berthold Werner, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Lisbon_Pra%C3%A7a_do_Com%C3%A9rcio_BW_2018-10-03_13-33-44_s.jpg">Wikimedia Commons</a></li>
+      <li>Santa Justa Lift: Dicklyon, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Elevador_de_Santa_Justa_from_Rua_de_Santa_Justa.jpg">Wikimedia Commons</a></li>
+      <li>Chiado: Luca Galuzzi, <a href="https://creativecommons.org/licenses/by-sa/2.5">CC BY-SA 2.5</a>, via <a href="https://commons.wikimedia.org/wiki/File:Lisbon_10064_Lisboa_Pra%C3%A7a_Lu%C3%ADs_de_Cam%C3%B5es_2006_Luca_Galuzzi_%28cropped%29.jpg">Wikimedia Commons</a></li>
+      <li>Jerónimos Monastery: Holger Uwe Schmitt, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg">Wikimedia Commons</a></li>
+      <li>Belém Tower: Alvesgaspar, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg">Wikimedia Commons</a></li>
+      <li>Monument to the Discoveries: Alvesgaspar, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg">Wikimedia Commons</a></li>
+      <li>São Jorge Castle: author named on the file page, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Castelo_Sao_Jorge_Lisboa_1.JPG">Wikimedia Commons</a></li>
+      <li>Alfama: Arne Müseler, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en">CC BY-SA 3.0 DE</a>, via <a href="https://commons.wikimedia.org/wiki/File:Lisbon_alfalma.jpg">Wikimedia Commons</a></li>
+      <li>São Bento station: HombreDHojalata, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Porto_-_S%C3%A3o_Bento.JPG">Wikimedia Commons</a></li>
+      <li>The Ribeira: Alvesgaspar, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Porto_July_2014-34a.jpg">Wikimedia Commons</a></li>
+      <li>Dom Luís I Bridge: Deensel, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dom_Lu%C3%ADs_I_Bridge_%2836961760686%29.jpg">Wikimedia Commons</a></li>
+      <li>Serra do Pilar, Gaia: xiquinhosilva, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:86922-Porto_%2848640131006%29.jpg">Wikimedia Commons</a></li>
+      <li>Livraria Lello: Bene Riobó, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Livraria_Lello%2C_Porto.jpg">Wikimedia Commons</a></li>
+      <li>Clérigos Tower: Diego Delso, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Torre_de_los_Cl%C3%A9rigos%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_01.JPG">Wikimedia Commons</a></li>
+      <li>Tower Bridge: Fuzzypiggy, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg">Wikimedia Commons</a></li>
+      <li>Borough Market: Øyvind Holmstad, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:London_2018_March_IMG_0663.jpg">Wikimedia Commons</a></li>
+      <li>The London Eye: Khamtran, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG">Wikimedia Commons</a></li>
+      <li>Trafalgar Square: Diliff, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Trafalgar_Square%2C_London_2_-_Jun_2009.jpg">Wikimedia Commons</a></li>
+    </ul>
+  </details>
 </footer>
+
+<dialog id="lightbox" class="lb" aria-label="Photo viewer">
+  <div class="lb-stage">
+    <img class="lb-img" alt="">
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></button>
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5"/></svg></button>
+    <button type="button" class="lb-close" aria-label="Close photo viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="lb-info">
+    <div class="lb-meta"><span class="s-day lb-day"></span><span class="lb-count"></span></div>
+    <div class="lb-text">
+      <h3 class="lb-title"></h3>
+      <p class="lb-tip"></p>
+      <p class="lb-credit"></p>
+    </div>
+    <button type="button" class="lb-go">Go to this day</button>
+  </div>
+</dialog>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
@@ -1995,6 +2250,228 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
 
   renderRows();
   update();
+})();
+</script>
+<script>
+/* ---- Sight photos: strips, autoplay, viewer, moments ---- */
+(function(){
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var INTERVAL = 5000;
+  var behave = reduce ? 'auto' : 'smooth';
+  var slice = function(l){ return Array.prototype.slice.call(l); };
+  var hasIO = 'IntersectionObserver' in window;
+
+  function wireImg(img){
+    function done(){ img.classList.add('ld'); }
+    if (img.complete && img.naturalWidth) done();
+    else { img.addEventListener('load', done); img.addEventListener('error', done); }
+  }
+  slice(document.querySelectorAll('.sight img, .m-photo img')).forEach(wireImg);
+
+  var modalOpen = false;
+  var strips = [];
+
+  slice(document.querySelectorAll('.sights')).forEach(function(root){
+    var track = root.querySelector('.sights-track');
+    var cards = slice(track.querySelectorAll('.sight'));
+    var dotsWrap = root.querySelector('.sights-dots');
+    var prog = root.querySelector('.sights-prog');
+    var playBtn = root.querySelector('.sn.play');
+    var st = { visible:false, hover:false, focus:false, userPaused:reduce, holdUntil:0, timer:null };
+    root.style.setProperty('--dur', (INTERVAL/1000) + 's');
+
+    cards.forEach(function(card, i){
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Photo ' + (i+1) + ' of ' + cards.length + ': ' + card.getAttribute('data-name'));
+      d.addEventListener('click', function(){ hold(); go(i); });
+      dotsWrap.appendChild(d);
+      card.querySelector('.sight-open').addEventListener('click', function(){ openViewer(card); });
+    });
+    var dots = slice(dotsWrap.children);
+
+    if (hasIO) {
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          var i = cards.indexOf(e.target), on = e.intersectionRatio >= 0.55;
+          e.target.classList.toggle('in-view', on);
+          if (dots[i]) dots[i].classList.toggle('on', on);
+        });
+      }, { root: track, threshold: [0, 0.55, 1] });
+      cards.forEach(function(c){ io.observe(c); });
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ st.visible = e.isIntersecting; root.classList.toggle('on-screen', e.isIntersecting); update(); });
+      }, { threshold: 0.35 }).observe(root);
+    } else {
+      cards.forEach(function(c, i){ c.classList.add('in-view'); dots[i].classList.add('on'); });
+    }
+
+    function maxScroll(){ return track.scrollWidth - track.clientWidth; }
+    function firstIdx(){
+      var sl = track.scrollLeft;
+      for (var i = 0; i < cards.length; i++) { if (cards[i].offsetLeft >= sl - 8) return i; }
+      return cards.length - 1;
+    }
+    function go(i){
+      i = (i + cards.length) % cards.length;
+      track.scrollTo({ left: Math.min(cards[i].offsetLeft, maxScroll()), behavior: behave });
+    }
+    function next(){ if (track.scrollLeft >= maxScroll() - 8) go(0); else go(firstIdx() + 1); }
+    function prev(){
+      if (track.scrollLeft <= 8) track.scrollTo({ left: maxScroll(), behavior: behave });
+      else go(firstIdx() - 1);
+    }
+
+    function canPlay(){
+      return !st.userPaused && st.visible && !st.hover && !st.focus && !modalOpen && !document.hidden && Date.now() >= st.holdUntil;
+    }
+    function restartProg(){ prog.classList.remove('tick'); void prog.offsetWidth; prog.classList.add('tick'); }
+    function update(){
+      clearTimeout(st.timer);
+      var can = canPlay();
+      root.classList.toggle('playing', can);
+      if (can) {
+        restartProg();
+        st.timer = setTimeout(function(){ next(); update(); }, INTERVAL);
+      } else {
+        prog.classList.remove('tick');
+        if (!st.userPaused && st.holdUntil > Date.now()) st.timer = setTimeout(update, st.holdUntil - Date.now() + 30);
+      }
+    }
+    function hold(){ st.holdUntil = Date.now() + 9000; update(); }
+    function setPaused(p){
+      st.userPaused = p;
+      root.classList.toggle('paused', p);
+      playBtn.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+      if (!p) st.holdUntil = 0;
+      update();
+    }
+    setPaused(st.userPaused);
+
+    root.querySelector('.sn.next').addEventListener('click', function(){ hold(); next(); });
+    root.querySelector('.sn.prev').addEventListener('click', function(){ hold(); prev(); });
+    playBtn.addEventListener('click', function(){ setPaused(!st.userPaused); });
+    root.addEventListener('mouseenter', function(){ st.hover = true; update(); });
+    root.addEventListener('mouseleave', function(){ st.hover = false; update(); });
+    root.addEventListener('focusin', function(e){
+      var keyboard = true;
+      try { keyboard = e.target.matches(':focus-visible'); } catch (err) {}
+      if (keyboard && e.target !== playBtn) { st.focus = true; update(); }
+    });
+    root.addEventListener('focusout', function(e){ if (!root.contains(e.relatedTarget)) { st.focus = false; update(); } });
+    ['pointerdown','wheel','touchstart'].forEach(function(t){ track.addEventListener(t, hold, { passive: true }); });
+    track.addEventListener('keydown', function(e){
+      var k = e.key;
+      if (k === 'ArrowRight') { e.preventDefault(); hold(); next(); }
+      else if (k === 'ArrowLeft') { e.preventDefault(); hold(); prev(); }
+      else if (k === 'Home') { e.preventDefault(); hold(); go(0); }
+      else if (k === 'End') { e.preventDefault(); hold(); go(cards.length - 1); }
+    });
+
+    strips.push({ update: update });
+  });
+
+  document.addEventListener('visibilitychange', function(){ strips.forEach(function(s){ s.update(); }); });
+
+  /* Viewer */
+  var lb = document.getElementById('lightbox');
+  if (!lb) return;
+  var lbImg = lb.querySelector('.lb-img');
+  var set = [], idx = 0, lastFocus = null;
+  wireImg(lbImg);
+  lbImg.addEventListener('load', function(){ lbImg.classList.add('ld'); });
+
+  function credit(fig){
+    var p = lb.querySelector('.lb-credit');
+    p.textContent = '';
+    p.appendChild(document.createTextNode('Photo: ' + fig.getAttribute('data-credit') + ' · '));
+    var a1 = document.createElement('a');
+    a1.href = fig.getAttribute('data-lic-url'); a1.textContent = fig.getAttribute('data-lic');
+    a1.target = '_blank'; a1.rel = 'noopener';
+    var a2 = document.createElement('a');
+    a2.href = fig.getAttribute('data-file'); a2.textContent = 'Wikimedia Commons';
+    a2.target = '_blank'; a2.rel = 'noopener';
+    p.appendChild(a1); p.appendChild(document.createTextNode(' · via ')); p.appendChild(a2);
+  }
+  function show(i){
+    idx = (i + set.length) % set.length;
+    var f = set[idx], src = f.querySelector('img').getAttribute('src');
+    lb.style.setProperty('--c', getComputedStyle(f).getPropertyValue('--c'));
+    if (lbImg.getAttribute('src') !== src) { lbImg.classList.remove('ld'); lbImg.src = src; }
+    lbImg.alt = f.getAttribute('data-name');
+    lb.querySelector('.lb-day').textContent = f.getAttribute('data-day');
+    lb.querySelector('.lb-count').textContent = (idx + 1) + ' / ' + set.length + ' · ' + f.getAttribute('data-place');
+    lb.querySelector('.lb-title').textContent = f.getAttribute('data-name');
+    lb.querySelector('.lb-tip').textContent = f.getAttribute('data-tip');
+    credit(f);
+    [idx + 1, idx - 1].forEach(function(j){
+      var n = set[(j + set.length) % set.length];
+      if (n) { var im = new Image(); im.src = n.querySelector('img').getAttribute('src'); }
+    });
+  }
+  function openViewer(fig){
+    set = slice(fig.parentNode.querySelectorAll('.sight'));
+    lastFocus = document.activeElement;
+    show(set.indexOf(fig));
+    modalOpen = true;
+    strips.forEach(function(s){ s.update(); });
+    if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+  }
+  function closeViewer(){ if (typeof lb.close === 'function') lb.close(); else { lb.removeAttribute('open'); onClose(); } }
+  function onClose(){
+    modalOpen = false;
+    strips.forEach(function(s){ s.update(); });
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  lb.addEventListener('close', onClose);
+  lb.querySelector('.lb-prev').addEventListener('click', function(){ show(idx - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function(){ show(idx + 1); });
+  lb.querySelector('.lb-close').addEventListener('click', closeViewer);
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeViewer(); });
+  lb.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+  });
+  var sx = null;
+  var stage = lb.querySelector('.lb-stage');
+  stage.addEventListener('pointerdown', function(e){ sx = e.clientX; });
+  stage.addEventListener('pointerup', function(e){
+    if (sx === null) return;
+    var dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+  });
+  lb.querySelector('.lb-go').addEventListener('click', function(){
+    var date = set[idx].getAttribute('data-date');
+    var day = document.querySelector('.day[data-date="' + date + '"]');
+    closeViewer();
+    if (!day) return;
+    var leg = day.closest('.leg');
+    if (leg && leg.hidden) {
+      var allBtn = document.querySelector('.filters button[data-filter="all"]');
+      if (allBtn) allBtn.click();
+    }
+    setTimeout(function(){
+      day.scrollIntoView({ behavior: behave, block: 'start' });
+      day.classList.remove('flash'); void day.offsetWidth; day.classList.add('flash');
+      setTimeout(function(){ day.classList.remove('flash'); }, 2200);
+    }, 60);
+  });
+
+  /* Moments: photos open the viewer; cards rise in as they scroll into view */
+  slice(document.querySelectorAll('.m-photo')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var fig = document.querySelector('.sight[data-key="' + b.getAttribute('data-key') + '"]');
+      if (fig) openViewer(fig);
+    });
+  });
+  if (hasIO && !reduce) {
+    var moments = slice(document.querySelectorAll('.moment'));
+    document.documentElement.classList.add('reveal-ready');
+    var mio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('shown'); mio.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    moments.forEach(function(m, i){ m.style.setProperty('--d', (i % 4) * 0.08 + 's'); mio.observe(m); });
+  }
 })();
 </script>
 </body>

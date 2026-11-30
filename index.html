@@ -639,10 +639,10 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   <div class="deadline">
     <div>
       <p class="kicker">Next to book</p>
-      <h2 id="deadline-h">Porto hotel, Porto to London flight, New Year hotel</h2>
+      <h2 id="deadline-h">Porto hotel, Lisbon to Porto train, New Year hotel</h2>
     </div>
     <div class="when" id="sale-count">Book soon</div>
-    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. Still open: the Porto hotel for 28 to 30 December, the train from Lisbon, the flight from Porto on 30 December, and the London hotel for New Year. Flights home were already priced high in late November. <a href="#to-book">See the list</a></p>
+    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. The flight back from Porto is booked too: Ryanair to Stansted on 30 December. Still open: the Porto hotel for 28 to 30 December, the train from Lisbon, and the London hotel for New Year. <a href="#to-book">See the list</a></p>
   </div>
 </section>
 
@@ -719,8 +719,13 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <span class="pill warn">To book</span>
         </li>
         <li>
-          <input type="checkbox" id="c-fl-opo">
-          <label for="c-fl-opo"><span class="what">Porto to London, Wed 30 Dec</span><span class="note">easyJet to Luton or Gatwick, Ryanair to Stansted, TAP to Gatwick, BA to Gatwick. About 2h 20m. Prices were high in late November.</span></label>
+          <input type="checkbox" id="c-fl-opo2" checked>
+          <label for="c-fl-opo2"><span class="what">Porto to London, Wed 30 Dec</span><span class="note">Ryanair FR520, Porto 17:55, landing at Stansted 20:20. Basic fare for four: a small under-seat bag each, Priority with a 10 kg cabin bag for two, and two 23 kg checked bags. No seats chosen. Free online check-in opens on 27 Dec at 17:55 in the Ryanair app. Boarding passes are only in the app, and checking in at the airport costs €55 each.</span></label>
+          <span class="pill ok">Booked</span>
+        </li>
+        <li>
+          <input type="checkbox" id="c-coach-stn">
+          <label for="c-coach-stn"><span class="what">Coach from Stansted to Stratford, Wed 30 Dec</span><span class="note">National Express A9, non-stop, about 45 to 50 minutes. Book one for around 21:00 to allow time for bags. From Stratford it is two stops on the Jubilee line to Canning Town.</span></label>
           <span class="pill warn">To book</span>
         </li>
       </ul>
@@ -878,7 +883,17 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         </div>
         <div class="pass-stub"><dl><div><dt>Flight</dt><dd class="no">VY1146</dd></div><div><dt>Date</dt><dd>Sat 26 Dec</dd></div><div><dt>Bags</dt><dd>2 cabin, 2 × 25 kg checked</dd></div></dl></div>
       </article>
-      <p class="small muted">Porto to London on 30 Dec is still to book.</p>
+      <article class="pass">
+        <div class="pass-main">
+          <div class="pass-top"><span>Ryanair</span><span class="pill ok">Booked</span></div>
+          <div class="pass-route">
+            <div class="end"><span class="code">OPO</span><span class="time">17:55</span><span class="place">Porto Francisco Sá Carneiro</span></div>
+            <div class="mid"><svg aria-hidden="true"><use href="#plane"/></svg><i></i><span>2h 25m</span></div>
+            <div class="end arr"><span class="code">STN</span><span class="time">20:20</span><span class="place">London Stansted</span></div>
+          </div>
+        </div>
+        <div class="pass-stub"><dl><div><dt>Flight</dt><dd class="no">FR520</dd></div><div><dt>Date</dt><dd>Wed 30 Dec</dd></div><div><dt>Bags</dt><dd>2 cabin, 2 × 23 kg checked</dd></div></dl></div>
+      </article>
     </div>
   </div>
   <p class="small muted" style="max-width:70ch">The return connection in Doha is short at 1h 40m. Both flights are on one ticket, so Qatar rebooks you if the first one runs late. The baggage allowance is 10 kg lower on the way home.</p>
@@ -1244,11 +1259,12 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <article class="day travel" data-date="2026-12-30">
         <div class="date"><span class="dow">Wed</span><span class="num">30</span><span class="mon">Dec</span></div>
         <div class="day-body">
-          <div class="day-title"><svg aria-hidden="true"><use href="#plane"/></svg><h4>Fly back to London</h4><span class="pill warn">Flight to book</span></div>
+          <div class="day-title"><svg aria-hidden="true"><use href="#plane"/></svg><h4>Fly back to London</h4><span class="pill ok">Booked</span></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">A last coffee and pastry, then a taxi to Porto airport, about 20 to 30 minutes, or metro line E.</span></li>
-            <li><span class="slot">Flight</span><span class="txt">A direct flight to London, about 2h 20m. Porto and London share a time zone. Passports are checked leaving Portugal and entering the UK.</span></li>
-            <li><span class="slot">Evening</span><span class="txt">Check in to the second London hotel. Quiet dinner nearby.</span></li>
+            <li><span class="slot">Morning</span><span class="txt">Check out and leave the bags at the hotel. A slow last morning: coffee at a café, or the old tram 1 out to Foz to see the Atlantic. Lunch in town.</span></li>
+            <li><span class="slot">15:00</span><span class="txt">Collect the bags and take a taxi to the airport, about 20 to 30 minutes, or metro line E. Aim to be there by about 15:45. Ryanair bag drop closes 40 minutes before departure.</span></li>
+            <li><span class="slot">17:55</span><span class="txt">Ryanair FR520 to London Stansted, landing at 20:20. Porto and London share a time zone. Boarding passes are in the Ryanair app, and passports are checked leaving Portugal and entering the UK.</span></li>
+            <li><span class="slot">Evening</span><span class="txt">National Express A9 coach from Stansted to Stratford, about 45 to 50 minutes, then two stops on the Jubilee line to Canning Town. In by about 22:00.</span></li>
           </ul>
         </div>
       </article>
@@ -1749,7 +1765,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
       { from: LON, to: BCN, ms: 1700, z0: 2.8, z1: 3.2, text: '<strong>Tue 22 Dec.</strong> London to Barcelona, about 2h 10m. Christmas starts here.' },
       { from: BCN, to: LIS, ms: 1700, z0: 3.2, z1: 3.2, text: '<strong>Sat 26 Dec.</strong> Barcelona to Lisbon, about 2 hours.' },
       { from: LIS, to: OPO, ms: 1300, z0: 3.2, z1: 3.2, text: '<strong>Mon 28 Dec.</strong> Train from Lisbon to Porto, about 3 hours.' },
-      { from: OPO, to: LON, ms: 1900, z0: 3.2, z1: 2.8, text: '<strong>Wed 30 Dec.</strong> Porto to London, about 2h 20m. Back for the fireworks.' },
+      { from: OPO, to: LON, ms: 1900, z0: 3.2, z1: 2.8, text: '<strong>Wed 30 Dec.</strong> Ryanair FR520, Porto 17:55 to Stansted 20:20. Back for the fireworks.' },
       { from: LON, to: DOH, ms: 2600, z0: 2.8, z1: 1.4, text: '<strong>Sat 2 Jan.</strong> QR8, London to Doha. 6h 45m.' },
       { from: DOH, to: KUL, ms: 2600, z0: 1.4, z1: 1.2, text: '<strong>Sun 3 Jan.</strong> QR852, Doha to Kuala Lumpur. Home at 14:40.' }
     ];
@@ -1984,7 +2000,8 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['Lisbon city tax, paid at the hotel',            'hotels',  'EUR', false, '32'],
         ['Train Lisbon to Porto, 28 Dec',                  'transport','EUR', false],
         ['Porto hotel, 28 to 30 Dec',                      'hotels',  'EUR', false],
-        ['Flight Porto to London, 30 Dec',                 'flights', 'GBP', false],
+        ['Ryanair FR520 Porto to London Stansted, 30 Dec (with bags)', 'flights', 'EUR', true, '686.66'],
+        ['Coach Stansted to Stratford, 30 Dec',            'transport','GBP', false],
         ['London hotel, 30 Dec to 2 Jan',                  'hotels',  'GBP', false],
         ["New Year's Eve fireworks tickets (Red zone)",    'tickets', 'GBP', true, '90.64'],
         ['Sagrada Família tickets',                        'tickets', 'EUR', false],
@@ -1992,7 +2009,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['UK ETA for each traveller',                      'other',   'GBP', false],
         ['Travel insurance',                               'other',   'MYR', false]
       ].map(function(r, i){ return { id:'d' + i, item:r[0], cat:r[1], cur:r[2], amt:r[4] || '', paid:r[3] }; }),
-      v: 7
+      v: 8
     };
   }
 
@@ -2062,6 +2079,16 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
     var ny = state.rows.filter(function(r){ return /New Year's Eve fireworks/.test(r.item) && r.amt === ''; })[0];
     if (ny) { ny.item = "New Year's Eve fireworks tickets (Red zone)"; ny.cur = 'GBP'; ny.amt = '90.64'; ny.paid = true; }
     state.v = 7;
+  }
+  if (state.v < 8) {
+    var fr = state.rows.filter(function(r){ return /^Flight Porto to London, 30 Dec/.test(r.item) && r.amt === ''; })[0];
+    if (fr) { fr.item = 'Ryanair FR520 Porto to London Stansted, 30 Dec (with bags)'; fr.cur = 'EUR'; fr.amt = '686.66'; fr.paid = true; }
+    if (!state.rows.some(function(r){ return /Stansted to Stratford/.test(r.item); })) {
+      var at8 = state.rows.indexOf(fr);
+      var coach = { id:'q1', item:'Coach Stansted to Stratford, 30 Dec', cat:'transport', cur:'GBP', amt:'', paid:false };
+      if (at8 >= 0) state.rows.splice(at8 + 1, 0, coach); else state.rows.push(coach);
+    }
+    state.v = 8;
   }
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }

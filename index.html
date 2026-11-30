@@ -512,6 +512,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="plane" viewBox="0 0 24 24"><path d="M2 12 22 3l-7 19-3-8z"/></symbol>
+  <symbol id="train" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM6.5 6.5v4.5h11V6.5zM9.2 14.5a1.2 1.2 0 1 1-2.4 0a1.2 1.2 0 1 1 2.4 0zM17.2 14.5a1.2 1.2 0 1 1-2.4 0a1.2 1.2 0 1 1 2.4 0zM8.3 18.6 6 22h2.3l1.1-1.6h5.2l1.1 1.6H18l-2.3-3.4z"/></symbol>
   <symbol id="sky-london" viewBox="0 0 240 120">
     <path d="M28 30 38 6l10 24z"/>
     <rect x="30" y="30" width="16" height="90"/>
@@ -621,7 +622,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
 <nav class="nav" aria-label="Sections">
   <div class="nav-inner">
     <a href="#to-book">To book</a>
-    <a href="#flights">Flights</a>
+    <a href="#flights">Flights and trains</a>
     <a href="#london">London</a>
     <a href="#barcelona">Barcelona</a>
     <a href="#lisbon">Lisbon</a>
@@ -639,10 +640,10 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   <div class="deadline">
     <div>
       <p class="kicker">Next to book</p>
-      <h2 id="deadline-h">Porto hotel, Lisbon to Porto train, New Year hotel</h2>
+      <h2 id="deadline-h">Porto hotel and New Year hotel</h2>
     </div>
     <div class="when" id="sale-count">Book soon</div>
-    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. The flight back from Porto is booked too: Ryanair to Stansted on 30 December. Still open: the Porto hotel for 28 to 30 December, the train from Lisbon, and the London hotel for New Year. <a href="#to-book">See the list</a></p>
+    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. The train from Lisbon to Porto on 28 December and the flight back to Stansted on 30 December are booked too. Still open: the Porto hotel for 28 to 30 December and the London hotel for New Year. <a href="#to-book">See the list</a></p>
   </div>
 </section>
 
@@ -714,9 +715,9 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <span class="pill ok">Booked</span>
         </li>
         <li>
-          <input type="checkbox" id="c-train-opo">
-          <label for="c-train-opo"><span class="what">Train Lisbon to Porto, Mon 28 Dec</span><span class="note">Alfa Pendular, about 3 hours, roughly €36 each in standard class. Book on cp.pt. It leaves from Santa Apolónia and stops at Oriente.</span></label>
-          <span class="pill warn">To book</span>
+          <input type="checkbox" id="c-train-opo2" checked>
+          <label for="c-train-opo2"><span class="what">Train Lisbon to Porto, Mon 28 Dec</span><span class="note">Alfa Pendular AP 125, Lisboa Santa Apolónia 12:00, arriving at Porto Campanhã 14:59. Four seats together in coach C6, second class. Standard fare, so it can be refunded online up to 15 minutes before departure. Tickets are in the myCP account. Bring the passports used for the booking.</span></label>
+          <span class="pill ok">Booked</span>
         </li>
         <li>
           <input type="checkbox" id="c-fl-opo2" checked>
@@ -799,8 +800,8 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
 <section id="flights">
   <div class="sec-head">
     <div>
-      <h2>Flights</h2>
-      <p class="muted small">Qatar Airways for the long haul, all four confirmed, then the hops around Europe. Times are local to each airport.</p>
+      <h2>Flights and trains</h2>
+      <p class="muted small">Qatar Airways for the long haul, all four confirmed, then the hops around Europe. Times are local to each airport or station.</p>
     </div>
   </div>
 
@@ -882,6 +883,17 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           </div>
         </div>
         <div class="pass-stub"><dl><div><dt>Flight</dt><dd class="no">VY1146</dd></div><div><dt>Date</dt><dd>Sat 26 Dec</dd></div><div><dt>Bags</dt><dd>2 cabin, 2 × 25 kg checked</dd></div></dl></div>
+      </article>
+      <article class="pass">
+        <div class="pass-main">
+          <div class="pass-top"><span>CP Alfa Pendular</span><span class="pill ok">Booked</span></div>
+          <div class="pass-route">
+            <div class="end"><span class="code">LIS</span><span class="time">12:00</span><span class="place">Lisboa Santa Apolónia</span></div>
+            <div class="mid"><svg aria-hidden="true"><use href="#train"/></svg><i></i><span>2h 59m</span></div>
+            <div class="end arr"><span class="code">OPO</span><span class="time">14:59</span><span class="place">Porto Campanhã</span></div>
+          </div>
+        </div>
+        <div class="pass-stub"><dl><div><dt>Train</dt><dd class="no">AP 125</dd></div><div><dt>Date</dt><dd>Mon 28 Dec</dd></div><div><dt>Seats</dt><dd>C6, 44–47</dd></div></dl></div>
       </article>
       <article class="pass">
         <div class="pass-main">
@@ -1180,10 +1192,11 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <article class="day travel" data-date="2026-12-28">
         <div class="date"><span class="dow">Mon</span><span class="num">28</span><span class="mon">Dec</span></div>
         <div class="day-body">
-          <div class="day-title"><h4>Train to Porto</h4><span class="pill warn">Train to book</span></div>
+          <div class="day-title"><svg aria-hidden="true"><use href="#train"/></svg><h4>Train to Porto</h4><span class="pill ok">Booked</span></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">Breakfast nearby, check out by noon. Taxi to the station with the bags, or the red metro line from Saldanha to Oriente.</span></li>
-            <li><span class="slot">Midday</span><span class="txt">Alfa Pendular to Porto Campanhã, about 3 hours. The ticket includes the short connecting train into São Bento in the centre.</span></li>
+            <li><span class="slot">Morning</span><span class="txt">Breakfast nearby and pack up. Check out by noon.</span></li>
+            <li><span class="slot">11:15</span><span class="txt">Taxi with the bags to Santa Apolónia, about 15 minutes. The train starts here, so it is usually waiting at the platform with time to load the cases.</span></li>
+            <li><span class="slot">12:00</span><span class="txt">Alfa Pendular AP 125, coach C6, seats 44 to 47. Arrives at Porto Campanhã at 14:59. Inspectors may ask for the passports used to book.</span></li>
           </ul>
         </div>
       </article>
@@ -1236,8 +1249,9 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div class="day-body">
           <div class="day-title"><h4>Arrive in Porto</h4></div>
           <ul class="plan">
-            <li><span class="slot">Afternoon</span><span class="txt">Check in, then São Bento station's blue-and-white tiled hall, and down the hill to the Ribeira riverfront.</span></li>
-            <li><span class="slot">Evening</span><span class="txt">Walk across the lower deck of the Dom Luís I bridge to Gaia for the view back over the lit-up Ribeira. Dinner by the river.</span></li>
+            <li><span class="slot">15:00</span><span class="txt">From Campanhã, the free connecting train to São Bento takes about 4 minutes; use it within an hour of arriving. Look up at the blue-and-white tiled hall on the way out, then check in.</span></li>
+            <li><span class="slot">16:30</span><span class="txt">Down the hill to the Ribeira riverfront, then onto the Dom Luís I bridge for sunset at about 17:15.</span></li>
+            <li><span class="slot">Evening</span><span class="txt">Across the lower deck to Gaia for the view back over the lit-up Ribeira. Dinner by the river.</span></li>
           </ul>
         </div>
       </article>
@@ -1764,7 +1778,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
       { from: DOH, to: LON, ms: 2600, z0: 1.4, z1: 2.8, text: '<strong>Sun 20 Dec.</strong> QR119, Doha to London. Landing at Heathrow at 08:00.' },
       { from: LON, to: BCN, ms: 1700, z0: 2.8, z1: 3.2, text: '<strong>Tue 22 Dec.</strong> London to Barcelona, about 2h 10m. Christmas starts here.' },
       { from: BCN, to: LIS, ms: 1700, z0: 3.2, z1: 3.2, text: '<strong>Sat 26 Dec.</strong> Barcelona to Lisbon, about 2 hours.' },
-      { from: LIS, to: OPO, ms: 1300, z0: 3.2, z1: 3.2, text: '<strong>Mon 28 Dec.</strong> Train from Lisbon to Porto, about 3 hours.' },
+      { from: LIS, to: OPO, ms: 1300, z0: 3.2, z1: 3.2, text: '<strong>Mon 28 Dec.</strong> Alfa Pendular AP 125, Lisbon 12:00 to Porto 14:59.' },
       { from: OPO, to: LON, ms: 1900, z0: 3.2, z1: 2.8, text: '<strong>Wed 30 Dec.</strong> Ryanair FR520, Porto 17:55 to Stansted 20:20. Back for the fireworks.' },
       { from: LON, to: DOH, ms: 2600, z0: 2.8, z1: 1.4, text: '<strong>Sat 2 Jan.</strong> QR8, London to Doha. 6h 45m.' },
       { from: DOH, to: KUL, ms: 2600, z0: 1.4, z1: 1.2, text: '<strong>Sun 3 Jan.</strong> QR852, Doha to Kuala Lumpur. Home at 14:40.' }
@@ -1998,7 +2012,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['Vueling VY1146 Barcelona to Lisbon, 26 Dec (with bags)', 'flights', 'EUR', true, '585.96'],
         ['Lumen Hotel Lisbon, 26 to 28 Dec (prepaid)',     'hotels',  'GBP', true, '377.56'],
         ['Lisbon city tax, paid at the hotel',            'hotels',  'EUR', false, '32'],
-        ['Train Lisbon to Porto, 28 Dec',                  'transport','EUR', false],
+        ['CP Alfa Pendular Lisbon to Porto, 28 Dec',       'transport','EUR', true, '142.80'],
         ['Porto hotel, 28 to 30 Dec',                      'hotels',  'EUR', false],
         ['Ryanair FR520 Porto to London Stansted, 30 Dec (with bags)', 'flights', 'EUR', true, '686.66'],
         ['Coach Stansted to Stratford, 30 Dec',            'transport','GBP', false],
@@ -2009,7 +2023,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['UK ETA for each traveller',                      'other',   'GBP', false],
         ['Travel insurance',                               'other',   'MYR', false]
       ].map(function(r, i){ return { id:'d' + i, item:r[0], cat:r[1], cur:r[2], amt:r[4] || '', paid:r[3] }; }),
-      v: 8
+      v: 9
     };
   }
 
@@ -2089,6 +2103,11 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
       if (at8 >= 0) state.rows.splice(at8 + 1, 0, coach); else state.rows.push(coach);
     }
     state.v = 8;
+  }
+  if (state.v < 9) {
+    var tr = state.rows.filter(function(r){ return /^Train Lisbon to Porto, 28 Dec/.test(r.item) && r.amt === ''; })[0];
+    if (tr) { tr.item = 'CP Alfa Pendular Lisbon to Porto, 28 Dec'; tr.cur = 'EUR'; tr.amt = '142.80'; tr.paid = true; }
+    state.v = 9;
   }
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }

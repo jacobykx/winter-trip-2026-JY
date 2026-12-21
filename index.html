@@ -2009,6 +2009,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['Qatar Airways, Kuala Lumpur to London and back', 'flights', 'MYR', true],
         ['London hotel, 20 to 22 Dec',                     'hotels',  'GBP', true, '176'],
         ['BA486 London to Barcelona, 22 Dec (with 2 bags)', 'flights', 'GBP', true, '630.20'],
+        ['Extra checked bag, BA486 22 Dec',                'flights', 'GBP', true, '45'],
         ['INNSiDE Barcelona Apolo, 22 to 26 Dec (prepaid)', 'hotels', 'EUR', true, '899.16'],
         ['Barcelona city tax, paid at the hotel',          'hotels',  'EUR', false, '147.84'],
         ['Vueling VY1146 Barcelona to Lisbon, 26 Dec (with bags)', 'flights', 'EUR', true, '585.96'],
@@ -2025,7 +2026,7 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['UK ETA for each traveller',                      'other',   'GBP', false],
         ['Travel insurance',                               'other',   'MYR', false]
       ].map(function(r, i){ return { id:'d' + i, item:r[0], cat:r[1], cur:r[2], amt:r[4] || '', paid:r[3] }; }),
-      v: 11
+      v: 12
     };
   }
 
@@ -2120,6 +2121,15 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
     var ph = state.rows.filter(function(r){ return /^Porto hotel, 28 to 30 Dec/.test(r.item) && r.amt === ''; })[0];
     if (ph) { ph.item = 'The 6th Bridge Suites Porto, 28 to 30 Dec (prepaid, incl. city tax)'; ph.cur = 'EUR'; ph.amt = '488'; ph.paid = true; }
     state.v = 11;
+  }
+  if (state.v < 12) {
+    if (!state.rows.some(function(r){ return /Extra checked bag, BA486/.test(r.item); })) {
+      var baRow = state.rows.filter(function(r){ return /^BA486 London to Barcelona/.test(r.item); })[0];
+      var bag = { id:'q2', item:'Extra checked bag, BA486 22 Dec', cat:'flights', cur:'GBP', amt:'45', paid:true };
+      var at12 = state.rows.indexOf(baRow);
+      if (at12 >= 0) state.rows.splice(at12 + 1, 0, bag); else state.rows.push(bag);
+    }
+    state.v = 12;
   }
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }

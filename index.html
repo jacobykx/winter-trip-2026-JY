@@ -506,6 +506,29 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   .day.flash{animation:none;outline:3px solid var(--c);outline-offset:6px}
   @media (hover:hover){.moment:hover .m-photo img{transform:none}}
 }
+
+/* Barcelona food guide */
+.eats{display:flex;flex-direction:column;gap:12px;scroll-margin-top:80px}
+.eats h4{margin:6px 0 0;font-family:var(--display);font-size:1.5rem;font-weight:600}
+.eats p{margin:0}
+.eats-lead,.eats-note{max-width:68ch;font-size:.92rem;color:var(--muted)}
+.eats-note b{color:var(--ink)}
+.eats-sub{margin:8px 0 0;font-size:1rem;font-weight:700;color:var(--c)}
+.dishes{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 22px}
+.dishes div{padding:9px 0;border-top:1px solid var(--line)}
+.dishes dt{font-weight:600}
+.dishes dd{margin:0;font-size:.9rem;color:var(--muted)}
+.eat-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.eat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;font-size:.92rem}
+.eat-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.eat h5{margin:0;font-family:var(--display);font-size:1.15rem;font-weight:600}
+.eat-tag{flex:none;font-size:.78rem;font-weight:600;color:var(--muted)}
+.eat-tag.bib{color:var(--london)}
+.eat-area{font-size:.84rem;color:var(--muted)}
+.eat-st{font-weight:600;font-size:.87rem}
+.eat-st.yes{color:var(--ok)} .eat-st.ask{color:var(--warn)}
+.eat-links{margin-top:auto!important;display:flex;gap:18px}
+.eat-links a{padding:6px 0;font-weight:600}
 </style>
 </head>
 <body>
@@ -643,7 +666,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <h2 id="deadline-h">Left to sort: tickets, the Stansted coach and UK ETAs</h2>
     </div>
     <div class="when" id="sale-count">Nearly there</div>
-    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. Every flight, train and hotel is now booked, including the Porto suites for 28 to 30 December. Still to do: timed tickets for the Sagrada Família, Montserrat, Belém and Lello, the coach from Stansted on 30 December, and a UK ETA for each traveller. <a href="#to-book">See the list</a></p>
+    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. Every flight, train and hotel is now booked, including the Porto suites for 28 to 30 December. Still to do: timed tickets for the Sagrada Família, Montserrat, Belém and Lello, three restaurant tables in Barcelona, the coach from Stansted on 30 December, and a UK ETA for each traveller. <a href="#to-book">See the list</a></p>
   </div>
 </section>
 
@@ -768,17 +791,27 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <ul class="todo">
         <li>
           <input type="checkbox" id="c-sagrada">
-          <label for="c-sagrada"><span class="what">Sagrada Família and Park Güell (both 23 Dec)</span><span class="note">Timed tickets. Christmas week sells out, so book once the Barcelona dates are fixed.</span></label>
+          <label for="c-sagrada"><span class="what">Sagrada Família and Park Güell (both 23 Dec)</span><span class="note">Timed tickets. If the official Sagrada Família site is full, look at its guided tours, then an authorised reseller, or move to 24 or 25 Dec.</span></label>
           <span class="pill warn">To book</span>
         </li>
         <li>
           <input type="checkbox" id="c-montserrat">
-          <label for="c-montserrat"><span class="what">Montserrat day trip (24 Dec)</span><span class="note">A combined ticket from Plaça d'Espanya covers the train and the rack railway or cable car up the mountain. Check the Christmas timetable in early December.</span></label>
+          <label for="c-montserrat"><span class="what">Montserrat day trip (24 Dec)</span><span class="note">The Trans Montserrat ticket covers metro, train, rack railway and the Sant Joan funicular. About €50 each, valid any day until 31 Dec.</span></label>
           <span class="pill warn">To book</span>
         </li>
         <li>
-          <input type="checkbox" id="c-meals">
-          <label for="c-meals"><span class="what">Barcelona tables: 24 Dec dinner and 25 Dec lunch</span><span class="note">Many restaurants close on both days, and the ones that open fill up.</span></label>
+          <input type="checkbox" id="c-eat-23">
+          <label for="c-eat-23"><span class="what">Oníric, lunch on Wed 23 Dec</span><span class="note">Bib Gourmand in Gràcia. Tables for four from 13:00 when checked on 21 Dec. +34 931 25 98 06.</span></label>
+          <span class="pill warn">To book</span>
+        </li>
+        <li>
+          <input type="checkbox" id="c-eat-24">
+          <label for="c-eat-24"><span class="what">Christmas Eve dinner, Thu 24 Dec</span><span class="note">Louro, +34 937 30 82 80, or Arume. Ask for 19:00 so the metro home is still running.</span></label>
+          <span class="pill warn">To book</span>
+        </li>
+        <li>
+          <input type="checkbox" id="c-eat-25">
+          <label for="c-eat-25"><span class="what">7 Portes, Christmas dinner on Fri 25 Dec</span><span class="note">Tables for four from 19:00 when checked on 21 Dec; lunch was already full. Say which menu you want. +34 93 319 30 33.</span></label>
           <span class="pill warn">To book</span>
         </li>
         <li>
@@ -1022,7 +1055,8 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
             <li><span class="slot">Morning</span><span class="txt">Slow breakfast, pack and check out. Leave Canning Town by about 11:15.</span></li>
             <li><span class="slot">Midday</span><span class="txt">Elizabeth line from Custom House to Heathrow Terminal 5, about 1h 15m (some trains need a change at Paddington). With bags, a pre-booked car is easier. Aim to be at Terminal 5 by 12:40.</span></li>
             <li><span class="slot">14:40</span><span class="txt">BA486 from Heathrow Terminal 5, landing at Barcelona Terminal 1 at 17:55. Barcelona is one hour ahead of London.</span></li>
-            <li><span class="slot">Evening</span><span class="txt">Taxi to INNSiDE Barcelona Apolo, about 25 to 30 minutes. Dinner near the hotel. If everyone still has energy, the cathedral Christmas market is open until 9pm, about 20 minutes on foot.</span></li>
+            <li><span class="slot">Evening</span><span class="txt">Taxi to INNSiDE Barcelona Apolo, about 25 to 30 minutes, so check in around 19:00 to 19:30.</span></li>
+            <li><span class="slot">20:00</span><span class="txt">First paella, sitting down: Elche, about two minutes' walk from the hotel and open until 23:00. Start with pa amb tomàquet, then share one seafood and one other rice. Quimet &amp; Quimet, the famous tapas bar nearby, is listed as closed from today until after Christmas.</span></li>
           </ul>
           <p class="heads"><b>Border:</b> this is the first entry to the Schengen area, so expect fingerprints and a photo at passport control. <b>Bags:</b> one cabin bag and one small handbag each, plus three checked bags between the four.</p>
         </div>
@@ -1036,7 +1070,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <div>
         <p class="kicker">Stop 2 of 5 · Tue 22 to Sat 26 Dec · 4 nights</p>
         <h3 class="ch-city">Barcelona, <em>Bon Nadal</em></h3>
-        <p class="ch-line">Christmas somewhere mild: Gaudí, a morning up in the mountains at Montserrat, and lunch by the sea on Christmas Day.</p>
+        <p class="ch-line">Christmas somewhere mild: Gaudí, a morning up in the mountains at Montserrat, and a proper Catalan dinner on Christmas Day.</p>
       </div>
       <svg class="skyline" aria-hidden="true"><use href="#sky-barcelona"/></svg>
       <dl class="facts">
@@ -1069,7 +1103,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
     </div>
     <div class="extras">
       <div class="extra stay"><b>Stay · booked</b>INNSiDE Barcelona Apolo on Avinguda del Paral·lel, at the edge of the old town. Connecting rooms, room only. Check-in from 3pm, check-out by noon. Paral·lel and Poble Sec metro stations are close by, and Plaça d'Espanya is two stops on line 3.</div>
-      <div class="extra"><b>Taste</b>Pa amb tomàquet, patatas bravas, churros with thick hot chocolate, and turrón at Christmas.</div>
+      <div class="extra"><b>Taste</b>Paella, pa amb tomàquet, canelons and Christmas escudella. The <a href="#eat-barcelona">food guide</a> has what to order, Michelin picks and who is open at Christmas.</div>
       <div class="extra"><b>Local tradition</b>Caga Tió, the smiling Christmas log that children tap with sticks until it gives up sweets. The market sells them in every size.</div>
       <div class="extra"><b>If it rains</b>The Aquarium at Port Vell or the CosmoCaixa science museum. Check holiday hours.</div>
     </div>
@@ -1079,11 +1113,15 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div class="day-body">
           <div class="day-title"><h4>Gaudí day</h4></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">Sagrada Família with timed tickets. Normal winter hours today, 9:00 to 18:00.</span></li>
-            <li><span class="slot">Lunch</span><span class="txt">Gràcia, on the way up to the park.</span></li>
-            <li><span class="slot">Afternoon</span><span class="txt">Park Güell with timed tickets. A taxi up saves a steep climb.</span></li>
-            <li><span class="slot">Evening</span><span class="txt">Walk down Passeig de Gràcia past Casa Batlló and La Pedrera lit up for Christmas, on to the cathedral Christmas market on its last day (until 9pm), then tapas in El Born.</span></li>
+            <li><span class="slot">09:00</span><span class="txt">Sagrada Família with timed tickets. Go in by the Nativity side in the morning, when the sun lights the blue and green glass, then the museum underneath. Allow 1½ to 2 hours.</span></li>
+            <li><span class="slot">11:15</span><span class="txt">Avinguda de Gaudí, the café-lined walk to the Sant Pau hospital, for coffee and the best view back to the towers.</span></li>
+            <li><span class="slot">13:00</span><span class="txt">Lunch in Gràcia at <b>Oníric</b> (Bib Gourmand). Weekday lunch menu about €26. It is on the way up to the park.</span></li>
+            <li><span class="slot">15:00</span><span class="txt">Park Güell with timed tickets: dragon stairway, the hall of columns, then the mosaic terrace in the late light. A taxi up saves a steep climb. Closes 17:30.</span></li>
+            <li><span class="slot">18:00</span><span class="txt">Passeig de Gràcia from the top: La Pedrera, then Casa Batlló, both lit up for Christmas.</span></li>
+            <li><span class="slot">19:00</span><span class="txt">Cathedral Christmas market, on its last day, until 21:00. Pick up a Caga Tió. Hot chocolate and churros at Granja Dulcinea on Carrer de Petritxol, until 20:30.</span></li>
+            <li><span class="slot">20:45</span><span class="txt">Tapas in El Born: Cal Pep for seafood at the counter, or El Xampanyet for anchovies and house cava. Both are busy, so expect a short wait.</span></li>
           </ul>
+          <p class="heads"><b>If Sagrada Família is sold out:</b> swap days with Montserrat, or go on Christmas morning, when it opens 9:00 to 14:00. <b>Lunch backup:</b> Bardeni, a Bib Gourmand meat bar about five minutes from the basilica, 13:15 to 14:30.</p>
         </div>
       </article>
 
@@ -1092,12 +1130,15 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div class="day-body">
           <div class="day-title"><h4>Day trip to Montserrat</h4><span class="pill info">Christmas Eve</span></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">Early train from Plaça d'Espanya, two metro stops from the hotel. Just over an hour to the foot of the mountain, then the rack railway or cable car up to the monastery.</span></li>
-            <li><span class="slot">Late morning</span><span class="txt">The basilica and the Black Madonna, then the Sant Joan funicular higher up for the view over the jagged peaks.</span></li>
-            <li><span class="slot">Afternoon</span><span class="txt">Back in Barcelona by mid-afternoon. Rest at the hotel while the city closes up for Christmas Eve.</span></li>
-            <li><span class="slot">Evening</span><span class="txt">Christmas Eve dinner at a table reserved in advance.</span></li>
+            <li><span class="slot">08:15</span><span class="txt">Plaça d'Espanya, two metro stops from the hotel. Swap the Trans Montserrat voucher at the FGC desk, which opens at 8:00, then take the R5 train. About an hour.</span></li>
+            <li><span class="slot">09:48</span><span class="txt">Rack railway from Monistrol de Montserrat. It leaves at 48 minutes past each hour and takes 20 minutes.</span></li>
+            <li><span class="slot">10:30</span><span class="txt">Sant Joan funicular for the view over the jagged peaks, with an easy walk at the top. Go up first: the Black Madonna is closed from 10:30 to 12:00.</span></li>
+            <li><span class="slot">12:00</span><span class="txt">The Black Madonna reopens. From 12:15 to 13:15 the basilica itself is kept for people with a choir booking: the boys' choir is down to sing at 13:00 today, and places are booked on the abbey's website.</span></li>
+            <li><span class="slot">Lunch</span><span class="txt">Mel i mató, fresh cheese with honey, from the farmers' stalls by the monastery, and a sandwich or the café. Keep it light.</span></li>
+            <li><span class="slot">14:15</span><span class="txt">Rack railway down, at 15 minutes past each hour. Back at the hotel by about 16:00 to rest.</span></li>
+            <li><span class="slot">19:00</span><span class="txt">Christmas Eve dinner: <b>Louro</b>, upstairs on La Rambla, or <b>Arume</b> in El Raval. Both do Galician seafood and rice, and both say they are open tonight. Book ahead.</span></li>
           </ul>
-          <p class="heads"><b>Early closing:</b> markets and shops shut in the afternoon, and many restaurants do not open for dinner. Bring a warm layer for Montserrat: it is colder up the mountain.</p>
+          <p class="heads"><b>Get home early:</b> the metro stops at 23:00 tonight. Shops shut in the afternoon, so buy water, snacks and turrón before then. Bring a warm layer: it is colder up the mountain.</p>
         </div>
       </article>
 
@@ -1106,11 +1147,12 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div class="day-body">
           <div class="day-title"><h4>Christmas Day by the sea</h4><span class="pill info">Public holiday</span></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">Slow start, then a walk along the Barceloneta seafront.</span></li>
-            <li><span class="slot">Lunch</span><span class="txt">Christmas lunch at a restaurant booked ahead. The Catalan classic is escudella, a big soup with giant pasta shells.</span></li>
-            <li><span class="slot">Afternoon</span><span class="txt">Taxi up to the Montjuïc viewpoints for the city and harbour at sunset.</span></li>
+            <li><span class="slot">10:00</span><span class="txt">Slow start, then a walk along the Barceloneta seafront and round to Port Vell.</span></li>
+            <li><span class="slot">13:00</span><span class="txt">Light lunch, as the big meal is tonight. If you would rather feast at midday, Louro is open 13:00 to 16:00.</span></li>
+            <li><span class="slot">16:15</span><span class="txt">Taxi up to the Montjuïc viewpoints for the city and harbour at sunset, about 17:25.</span></li>
+            <li><span class="slot">19:00</span><span class="txt">Christmas dinner at <b>7 Portes</b>, the old Catalan dining room by the harbour. The Classic menu is €72 with wine and cava. Order the escudella: Christmas broth with giant pasta shells, then the meats.</span></li>
           </ul>
-          <p class="heads"><b>Closed today:</b> most shops and museums. Sagrada Família opens 9:00 to 14:00 only, on the 25th and the 26th.</p>
+          <p class="heads"><b>Closed today:</b> most shops and museums, La Pedrera and the Picasso Museum. <b>Open:</b> Casa Batlló, Park Güell, and Sagrada Família from 9:00 to 14:00.</p>
         </div>
       </article>
 
@@ -1119,16 +1161,117 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div class="day-body">
           <div class="day-title"><svg aria-hidden="true"><use href="#plane"/></svg><h4>Fly to Lisbon</h4><span class="pill ok">Booked</span><span class="pill info">Holiday in Catalonia</span></div>
           <ul class="plan">
-            <li><span class="slot">Morning</span><span class="txt">Shops are closed again for Sant Esteve. Breakfast nearby, pack and check out.</span></li>
+            <li><span class="slot">Morning</span><span class="txt">Shops are closed again for Sant Esteve, when Catalans eat canelons made from the Christmas leftovers. Breakfast at the hotel is the safe bet today. Pack and check out.</span></li>
             <li><span class="slot">09:45</span><span class="txt">Taxi from the hotel to Barcelona Terminal 1, about 25 to 30 minutes on quiet holiday roads.</span></li>
             <li><span class="slot">12:15</span><span class="txt">Vueling VY1146 to Lisbon, landing at 13:25 local time. Bag drop closes 40 minutes before departure and boarding ends 20 minutes before. Lisbon is one hour behind Barcelona. No passport control, as both are in Schengen.</span></li>
             <li><span class="slot">Afternoon</span><span class="txt">Taxi to Lumen Hotel near Picoas, about 15 minutes. Check-in is from 3pm; the hotel can hold the bags if the rooms are not ready.</span></li>
             <li><span class="slot">Evening</span><span class="txt">Taxi down to Praça do Comércio for the Christmas lights, then dinner in Chiado. Back at the hotel, the light show in the garden.</span></li>
           </ul>
-          <p class="heads"><b>Bags:</b> an under-seat bag each, two overhead cabin bags and two 25 kg checked bags. A second or oversized cabin bag is charged at the gate, up to €75.</p>
+          <p class="heads"><b>Bags:</b> an under-seat bag each, two overhead cabin bags and three 25 kg checked bags. A second or oversized cabin bag is charged at the gate, up to €75.</p>
         </div>
       </article>
     </div>
+    <section class="eats" id="eat-barcelona" aria-labelledby="eat-bcn-h">
+      <h4 id="eat-bcn-h">Eating in Barcelona</h4>
+      <p class="eats-lead">A Bib Gourmand is Michelin's mark for good cooking at a fair price. Booking pages and holiday hours were checked late on 21 December and tables go fast, so confirm before you travel across town.</p>
+      <h5 class="eats-sub">What to order</h5>
+      <dl class="dishes">
+        <div><dt>Pa amb tomàquet</dt><dd>Toast rubbed with tomato and oil. Order it everywhere.</dd></div>
+        <div><dt>Paella and arròs negre</dt><dd>Rice dishes are cooked for two or more. Black rice is made with squid ink.</dd></div>
+        <div><dt>Fideuà</dt><dd>Paella made with short noodles, with garlic allioli.</dd></div>
+        <div><dt>Escudella i carn d'olla</dt><dd>Christmas Day broth with giant pasta shells, then the meats.</dd></div>
+        <div><dt>Canelons</dt><dd>Baked with béchamel, sometimes truffle. The dish of 26 December.</dd></div>
+        <div><dt>La bomba</dt><dd>Barceloneta's spicy meat and potato ball.</dd></div>
+        <div><dt>Mel i mató</dt><dd>Fresh cheese with honey. Best from the stalls at Montserrat.</dd></div>
+        <div><dt>Xocolata amb xurros</dt><dd>Thick hot chocolate and churros at Granja Dulcinea.</dd></div>
+        <div><dt>Crema catalana</dt><dd>Custard with a burnt sugar top.</dd></div>
+        <div><dt>Turrón and neules</dt><dd>Almond nougat and rolled wafers. Good to take home.</dd></div>
+      </dl>
+      <h5 class="eats-sub">Michelin picks</h5>
+      <ul class="eat-grid">
+        <li class="eat">
+          <div class="eat-top"><h5>Oníric</h5><span class="eat-tag bib">Bib Gourmand</span></div>
+          <p class="eat-area">Gràcia · near Park Güell</p>
+          <p>Modern cooking in a small room run by two people. The weekday lunch menu is about €26; the longer menus are €48 and €80. The whole table takes the same menu.</p>
+          <p class="eat-st yes">Tables for four on 23 Dec, lunch and dinner</p>
+          <p class="eat-links"><a href="https://oniricrestaurant.com/">Book</a> <a href="https://guide.michelin.com/us/en/catalunya/barcelona/restaurant/oniric">Michelin</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=On%C3%ADric+Carrer+de+Rabassa+37+Barcelona">Map</a></p>
+        </li>
+        <li class="eat">
+          <div class="eat-top"><h5>Bardeni</h5><span class="eat-tag bib">Bib Gourmand</span></div>
+          <p class="eat-area">Eixample · by Sagrada Família</p>
+          <p>A meat bar in the style of an old butcher. Order the Angus steak tartare and ask for the day's suggestions. Half portions available.</p>
+          <p class="eat-st yes">Open for lunch 22 to 24 Dec, with tables for four</p>
+          <p class="eat-links"><a href="https://www.bardeni.es/">Book</a> <a href="https://guide.michelin.com/us/en/catalunya/barcelona/restaurant/bardeni-caldeni">Michelin</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Bardeni+el+Meatbar+Valencia+454+Barcelona">Map</a></p>
+        </li>
+        <li class="eat">
+          <div class="eat-top"><h5>Saó</h5><span class="eat-tag bib">Bib Gourmand</span></div>
+          <p class="eat-area">Vallcarca · near Park Güell</p>
+          <p>Mediterranean food with French technique. The Llavor lunch menu is about €24.50, Tuesday to Friday. Tasting menus only.</p>
+          <p class="eat-st ask">Backup for 23 Dec. Not checked, so call first</p>
+          <p class="eat-links"><a href="https://guide.michelin.com/us/en/catalunya/barcelona/restaurant/sao">Michelin</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Sa%C3%B3+restaurant+Cesare+Cant%C3%B9+2+Barcelona">Map</a></p>
+        </li>
+        <li class="eat">
+          <div class="eat-top"><h5>La Sosenga</h5><span class="eat-tag bib">Bib Gourmand</span></div>
+          <p class="eat-area">Gothic Quarter · by the cathedral</p>
+          <p>One monthly Catalan menu, about €38 for seven savoury courses and two desserts. New to the Bib list for 2027.</p>
+          <p class="eat-st ask">Usually lunch Tue to Sat, dinner Thu and Fri. Call first</p>
+          <p class="eat-links"><a href="https://guide.michelin.com/us/en/catalunya/barcelona/restaurant/la-sosenga">Michelin</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Sosenga+Carrer+de+n%27Amarg%C3%B3s+1+Barcelona">Map</a></p>
+        </li>
+        <li class="eat">
+          <div class="eat-top"><h5>Espacio UMA</h5><span class="eat-tag">Michelin selected</span></div>
+          <p class="eat-area">Eixample · next to La Pedrera</p>
+          <p>The splurge. One sitting, served to every table at once. The Christmas menu is €186 each, without drinks. Paid in full when booking and not refundable this close to the date.</p>
+          <p class="eat-st ask">Christmas Eve 20:30, Christmas Day 13:30 and 20:30</p>
+          <p class="eat-links"><a href="https://espaciouma.com/en/christmas-tasting-menu-barcelona/">Book</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Espacio+UMA+Mallorca+275+Barcelona">Map</a></p>
+        </li>
+      </ul>
+      <p class="eats-note"><b>Skip these Bib Gourmands this week:</b> Cruix had no tables from 22 to 25 December, Glug is closed on Tuesdays and Wednesdays, and Berbena shut for the same weeks last Christmas.</p>
+      <h5 class="eats-sub">Local favourites, and who opens at Christmas</h5>
+      <ul class="eat-grid">
+        <li class="eat">
+          <div class="eat-top"><h5>7 Portes</h5><span class="eat-tag">Catalan classic</span></div>
+          <p class="eat-area">Port Vell · edge of El Born</p>
+          <p>Traditional Catalan cooking for 189 years. Christmas menus at €72, €92 and €120, with wine and cava. Paella Parellada on other days.</p>
+          <p class="eat-st yes">25 Dec: dinner from 19:00. 24 Dec: lunch only, or after 22:30</p>
+          <p class="eat-links"><a href="https://7portes.com/en/festive-season/">Book</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=7+Portes+Passeig+Isabel+II+14+Barcelona">Map</a></p>
+        </li>
+        <li class="eat">
+          <div class="eat-top"><h5>Louro</h5><span class="eat-tag">Galician</span></div>
+          <p class="eat-area">La Rambla · by Liceu</p>
+          <p>Scallops, octopus and seafood rice in an old upstairs dining room.</p>
+          <p class="eat-st yes">Closed 22 and 23 Dec. Open 24 Dec from 19:00, and 25 Dec for lunch and dinner</p>
+          <p class="eat-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Louro+Rambla+dels+Caputxins+37+Barcelona">Map</a></p>
+        </li>
+        <li class="eat">
+          <div class="eat-top"><h5>Arume</h5><span class="eat-tag">Galician</span></div>
+          <p class="eat-area">El Raval · 10 to 15 minutes on foot</p>
+          <p>Crispy octopus, scallops and duck paella. Small, so book.</p>
+          <p class="eat-st yes">Says it opens every day over Christmas, usual menu</p>
+          <p class="eat-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Arume+Carrer+d%27en+Botella+11+Barcelona">Map</a></p>
+        </li>
+        <li class="eat">
+          <div class="eat-top"><h5>Elche</h5><span class="eat-tag">Paella</span></div>
+          <p class="eat-area">Poble Sec · 2 minutes from the hotel</p>
+          <p>Seafood paella and black rice, sitting down.</p>
+          <p class="eat-st yes">Listed daily, 13:00 to 23:00</p>
+          <p class="eat-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Elche+Restaurant+Carrer+de+Vila+i+Vil%C3%A0+71+Barcelona">Map</a></p>
+        </li>
+        <li class="eat">
+          <div class="eat-top"><h5>Cal Pep</h5><span class="eat-tag">Tapas</span></div>
+          <p class="eat-area">El Born</p>
+          <p>Counter seats and no fuss: clams with ham, fried fish, the runny omelette.</p>
+          <p class="eat-st yes">Open 23 Dec from 19:30. Closed 24 to 26 Dec</p>
+          <p class="eat-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cal+Pep+Pla%C3%A7a+de+les+Olles+8+Barcelona">Map</a></p>
+        </li>
+        <li class="eat">
+          <div class="eat-top"><h5>El Xampanyet</h5><span class="eat-tag">Tapas</span></div>
+          <p class="eat-area">El Born · by the Picasso Museum</p>
+          <p>Anchovies, tortilla and house cava in a tiled bar.</p>
+          <p class="eat-st yes">Open 23 Dec 19:00 to 23:00. Closed 25 and 26 Dec</p>
+          <p class="eat-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=El+Xampanyet+Carrer+de+Montcada+22+Barcelona">Map</a></p>
+        </li>
+      </ul>
+    </section>
   </div>
 
   <!-- Lisbon -->

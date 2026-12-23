@@ -666,7 +666,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <h2 id="deadline-h">Left to sort: tickets, the Stansted coach and UK ETAs</h2>
     </div>
     <div class="when" id="sale-count">Nearly there</div>
-    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. Every flight, train and hotel is now booked, including the Porto suites for 28 to 30 December. Still to do: the bus to Tossa de Mar, timed tickets for the Sagrada Família, Belém and Lello, three restaurant tables in Barcelona, the coach from Stansted on 30 December, and a UK ETA for each traveller. <a href="#to-book">See the list</a></p>
+    <p style="grid-column:1 / -1">New Year's Eve fireworks tickets are booked: four tickets for the Red viewing area, entrance 5. Every flight, train and hotel is now booked, including the Porto suites for 28 to 30 December. Still to do: timed tickets for the Sagrada Família, Belém and Lello, three restaurant tables in Barcelona, the coach from Stansted on 30 December, and a UK ETA for each traveller. <a href="#to-book">See the list</a></p>
   </div>
 </section>
 
@@ -795,9 +795,9 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
           <span class="pill warn">To book</span>
         </li>
         <li>
-          <input type="checkbox" id="c-tossa-bus">
-          <label for="c-tossa-bus"><span class="what">Bus to Tossa de Mar and back (24 Dec)</span><span class="note">Moventis line 2: out 10:45, back 15:25. €118.40 return for four, including fees, at compras.moventis.es.</span></label>
-          <span class="pill warn">To book</span>
+          <input type="checkbox" id="c-tossa-bus-paid" checked>
+          <label for="c-tossa-bus-paid"><span class="what">Bus to Tossa de Mar and back (24 Dec)</span><span class="note">Moventis line 2: out 10:45, back 15:25. €118.40 return for four, including fees. Have the tickets ready on your phone.</span></label>
+          <span class="pill ok">Booked</span>
         </li>
         <li>
           <input type="checkbox" id="c-eat-23">
@@ -1128,7 +1128,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
       <article class="day" data-date="2026-12-24">
         <div class="date"><span class="dow">Thu</span><span class="num">24</span><span class="mon">Dec</span></div>
         <div class="day-body">
-          <div class="day-title"><h4>Day trip to Tossa de Mar</h4><span class="pill info">Christmas Eve</span></div>
+          <div class="day-title"><h4>Day trip to Tossa de Mar</h4><span class="pill ok">Bus booked</span><span class="pill info">Christmas Eve</span></div>
           <ul class="plan">
             <li><span class="slot">10:10</span><span class="txt">Leave the hotel for Estació del Nord. A taxi is easiest, or take the metro to Arc de Triomf and walk. Have the tickets on your phone.</span></li>
             <li><span class="slot">10:45</span><span class="txt">Direct Moventis bus (line 2) up the coast, 1 hour 20 minutes. Arrives 12:05.</span></li>
@@ -2167,11 +2167,11 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
         ['London Docklands hotel, 30 Dec to 2 Jan',        'hotels',  'GBP', true, '433'],
         ["New Year's Eve fireworks tickets (Red zone)",    'tickets', 'GBP', true, '90.64'],
         ['Sagrada Família tickets',                        'tickets', 'EUR', false],
-        ['Bus to Tossa de Mar and back, 24 Dec',           'transport','EUR', false, '118.40'],
+        ['Bus to Tossa de Mar and back, 24 Dec',           'transport','EUR', true, '118.40'],
         ['UK ETA for each traveller',                      'other',   'GBP', false],
         ['Travel insurance',                               'other',   'MYR', false]
       ].map(function(r, i){ return { id:'d' + i, item:r[0], cat:r[1], cur:r[2], amt:r[4] || '', paid:r[3] }; }),
-      v: 14
+      v: 15
     };
   }
 
@@ -2298,6 +2298,10 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
       else state.rows.splice(mAt + 1, 0, tossa);
     }
     state.v = 14;
+  }
+  if (state.v < 15) {
+    state.rows.forEach(function(r){ if (/^Bus to Tossa de Mar/.test(r.item) && r.amt === '118.40') r.paid = true; });
+    state.v = 15;
   }
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }

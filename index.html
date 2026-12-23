@@ -507,6 +507,30 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   @media (hover:hover){.moment:hover .m-photo img{transform:none}}
 }
 
+/* Play a day on the map */
+.dm{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.dm-stage{position:relative;aspect-ratio:3/2;background:#aad3df;overflow:hidden}
+.dm-stage svg.dm-map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dm-map g.v{transition:opacity .45s ease;opacity:0}
+.dm-map g.v.on{opacity:1}
+.dm-map text{font-family:var(--body);font-weight:700;fill:#14203a;stroke:#fff;paint-order:stroke;stroke-linejoin:round}
+.dm-clock{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:8px;background:rgba(11,21,48,.88);color:#fff;font-family:var(--mono);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.dm-osm{position:absolute;right:0;bottom:0;padding:2px 7px;background:rgba(255,255,255,.85);color:#33415c;font-size:.68rem;border-radius:6px 0 0 0}
+.dm-big{position:absolute;inset:0;margin:auto;width:68px;height:68px;border:0;border-radius:50%;background:rgba(11,21,48,.88);color:#fff;display:grid;place-items:center;cursor:pointer}
+.dm-big svg{width:28px;height:28px;margin-left:4px;fill:currentColor}
+.dm-big[hidden]{display:none}
+.dm-bar{display:grid;grid-template-columns:auto auto auto 1fr;gap:6px;align-items:center;padding:8px 12px 4px}
+.dm-bar button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.dm-bar button svg{width:16px;height:16px;fill:currentColor}
+.dm-bar input{width:100%;min-width:0;accent-color:var(--c);height:32px;margin:0 0 0 6px}
+.dm-cap{padding:2px 14px 12px;min-height:4.4em}
+@media (max-width:560px){.dm-cap{min-height:5.9em}}
+.dm-cap b{display:block}
+.dm-cap span{font-size:.9rem;color:var(--muted)}
+:root[data-theme="dark"] .dm-map image{filter:brightness(.82)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dm-map image{filter:brightness(.82)}}
+@media (prefers-reduced-motion:reduce){.dm-map g.v{transition:none}}
+
 /* Barcelona food guide */
 .eats{display:flex;flex-direction:column;gap:12px;scroll-margin-top:80px}
 .eats h4{margin:6px 0 0;font-family:var(--display);font-size:1.5rem;font-weight:600}
@@ -1129,6 +1153,11 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
         <div class="date"><span class="dow">Thu</span><span class="num">24</span><span class="mon">Dec</span></div>
         <div class="day-body">
           <div class="day-title"><h4>Day trip to Tossa de Mar</h4><span class="pill ok">Bus booked</span><span class="pill info">Christmas Eve</span></div>
+          <div class="dm" id="dm-tossa" role="group" aria-label="Play Thursday 24 December on a map">
+            <div class="dm-stage"><svg class="dm-map" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg><span class="dm-clock">10:10</span><a class="dm-osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><button type="button" class="dm-big" aria-label="Play the day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></div>
+            <div class="dm-bar"><button type="button" class="dm-play" aria-label="Play the day"></button><button type="button" class="dm-prev" aria-label="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14l-10-7zM5 5h2.5v14H5z"/></svg></button><button type="button" class="dm-next" aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7zM16.500 5H19v14h-2.500z"/></svg></button><input type="range" min="0" max="1000" value="0" aria-label="Time of day"></div>
+            <div class="dm-cap"><b></b><span></span></div>
+          </div>
           <ul class="plan">
             <li><span class="slot">10:10</span><span class="txt">Leave the hotel for Estació del Nord. A taxi is easiest, or take the metro to Arc de Triomf and walk. Have the tickets on your phone.</span></li>
             <li><span class="slot">10:45</span><span class="txt">Direct Moventis bus (line 2) up the coast, 1 hour 20 minutes. Arrives 12:05.</span></li>
@@ -1660,7 +1689,7 @@ footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
   </ul>
   <details class="credits">
     <summary>Photo credits (33)</summary>
-    <p>Sight photos come from Wikimedia Commons under Creative Commons licences. They have been resized, and are cropped to fit on the page.</p>
+    <p>Sight photos come from Wikimedia Commons under Creative Commons licences. They have been resized, and are cropped to fit on the page. The map for 24 December uses map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, and its route is approximate.</p>
     <ul>
       <li>Cable car over the Thames: Nick Cooper, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Emirates_Air_Line_towers_24_May_2012.jpg">Wikimedia Commons</a></li>
       <li>Cutty Sark, Greenwich: Ethan Doyle White, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg">Wikimedia Commons</a></li>
@@ -2490,6 +2519,118 @@ var GEO={"land":{"type":"MultiPolygon","coordinates":[[[[178.1,-17.5],[178.4,-17
 
   renderRows();
   update();
+})();
+</script>
+<script>
+/* ---- Play a day on the map: 24 December, Barcelona to Tossa de Mar and back ---- */
+(function(){
+  var root = document.getElementById('dm-tossa'); if (!root) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = root.querySelector('.dm-map'), clock = root.querySelector('.dm-clock'), big = root.querySelector('.dm-big'),
+      playB = root.querySelector('.dm-play'), range = root.querySelector('input'), capB = root.querySelector('.dm-cap b'), capS = root.querySelector('.dm-cap span');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* Points are pixels on the full map picture; ox and oy are where its crop starts. */
+  var MAPS = {
+    bcn:  { src:'img/map-bcn.webp',  w:1050, h:700, ox:130, oy:215, pins:[[466,845,'Hotel'],[792,242,'Estació del Nord'],[583,680,'Dinner']] },
+    coast:{ src:'img/map-coast.webp',w:1226, h:817, ox:110, oy:0,   pins:[[179,712,'Barcelona'],[1263,75,'Tossa']] },
+    tossa:{ src:'img/map-tossa.webp',w:1290, h:860, ox:30,  oy:270, pins:[[200,362,'Bus station'],[655,985,'Cala Codolar'],[798,1055,'Lighthouse'],[757,438,'Lunch']] }
+  };
+  var city = [[466,845],[452,828],[340,695],[355,505],[455,500],[500,470],[575,400],[650,365],[725,325],[770,285],[792,242]];
+  var road = [[179,712],[195,690],[205,650],[205,602],[250,578],[290,560],[335,543],[352,526],[400,520],[440,496],[480,468],[512,453],[517,415],[560,400],[632,387],[660,365],[690,345],[710,328],[745,320],[800,300],[845,285],[865,262],[890,248],[905,215],[945,205],[965,180],[970,155],[1003,126],[1045,132],[1085,112],[1125,102],[1165,100],[1205,88],[1235,70],[1263,75]];
+  function back(a){ return a.slice().reverse(); }
+  var STEPS = [
+    { m:'bcn',   a:610,  b:630,  ms:3600, p:city, t:'Taxi to Estació del Nord', s:'Leave the hotel at 10:10. Tickets ready on your phone.' },
+    { m:'bcn',   a:630,  b:645,  ms:1500, p:[[792,242]], t:'Find the Moventis bus', s:'Line 2 to Tossa de Mar, leaving 10:45.' },
+    { m:'coast', a:645,  b:725,  ms:7500, p:road, t:'Bus up the coast', s:'Direct, 1 hour 20 minutes. Arrives 12:05.' },
+    { m:'tossa', a:725,  b:740,  ms:3400, p:[[200,362],[245,352],[290,372],[318,388],[345,470],[385,615],[500,635],[605,635],[665,615],[660,740],[670,800],[700,845]], t:'Walk down to the beach', s:'About 10 to 15 minutes to Platja Gran.' },
+    { m:'tossa', a:740,  b:775,  ms:3800, p:[[700,845],[660,882],[652,928],[655,985]], t:'Vila Vella and the photo spot', s:'Old town lanes and the arch through the wall to Cala Codolar.' },
+    { m:'tossa', a:775,  b:800,  ms:3800, p:[[655,985],[652,928],[660,882],[700,845],[745,850],[800,845],[828,868],[826,895],[790,935],[772,1000],[752,1055],[798,1055]], t:'Up to the lighthouse', s:'Along the ramparts to the best view of the bay.' },
+    { m:'tossa', a:800,  b:810,  ms:2600, p:[[798,1055],[752,1055],[772,1000],[790,935],[826,895],[828,868],[800,845],[700,845],[670,800],[660,740],[668,650],[712,590],[738,485],[757,438]], t:'Back along the seafront', s:'Down to the far end of the beach for lunch.' },
+    { m:'tossa', a:810,  b:885,  ms:2600, p:[[757,438]], t:'Seafood lunch at Sotavent', s:'Tell them you have a 15:25 bus.' },
+    { m:'tossa', a:885,  b:910,  ms:4200, p:[[757,438],[800,440],[880,420],[960,360],[880,420],[800,440],[738,485],[712,590],[605,635],[500,635],[385,615],[345,470],[318,388],[290,372],[245,352],[200,362]], t:'Last stroll, then the bus station', s:'Be there by 15:10.' },
+    { m:'coast', a:925,  b:1005, ms:5600, p:back(road), t:'Bus back to Barcelona', s:'Leaves 15:25, arrives 16:45. The next one is not until 18:55.' },
+    { m:'bcn',   a:1005, b:1035, ms:3000, p:back(city), t:'Back to the hotel', s:'In by about 17:15.' },
+    { m:'bcn',   a:1035, b:1120, ms:1600, p:[[466,845]], t:'Rest and change', s:'Shops are shutting for Christmas Eve.' },
+    { m:'bcn',   a:1120, b:1140, ms:2600, p:[[466,845],[625,855],[640,840],[626,785],[600,720],[583,680]], t:'Christmas Eve dinner, 19:00', s:'Shown at Louro on La Rambla. Metro home before 23:00.' }
+  ];
+  var total = 0;
+  STEPS.forEach(function(st){
+    var o = MAPS[st.m], L = 0; st.q = st.p.map(function(z){ return [z[0]-o.ox, z[1]-o.oy]; }); st.d = [0];
+    for (var i = 1; i < st.q.length; i++){ L += Math.hypot(st.q[i][0]-st.q[i-1][0], st.q[i][1]-st.q[i-1][1]); st.d.push(L); }
+    st.L = L; st.at = total; total += st.ms;
+  });
+  function el(n, a, par){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (par) par.appendChild(e); return e; }
+  Object.keys(MAPS).forEach(function(k){
+    var o = MAPS[k]; o.g = el('g', { 'class':'v' }, svg);
+    o.img = el('image', { width:o.w, height:o.h }, o.g);
+    o.all = el('path', { fill:'none', stroke:'#7a1f3d', 'stroke-opacity':'.4', 'stroke-linejoin':'round', 'stroke-linecap':'round' }, o.g);
+    o.trail = el('path', { fill:'none', stroke:'#c2185b', 'stroke-linejoin':'round', 'stroke-linecap':'round' }, o.g);
+    o.pe = o.pins.map(function(q){
+      var c = el('circle', { cx:q[0]-o.ox, cy:q[1]-o.oy, fill:'#fff', stroke:'#0b1530' }, o.g), t = el('text', {}, o.g); t.textContent = q[2]; return { x:q[0]-o.ox, y:q[1]-o.oy, c:c, t:t };
+    });
+  });
+  var dot = el('circle', { fill:'#c2185b', stroke:'#fff' }, svg);
+  var pos = 0, playing = false, last = 0, raf = 0, cam = null, cur = -1;
+  var I = { play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg>', pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg>' };
+  function load(){ Object.keys(MAPS).forEach(function(k){ var o = MAPS[k]; if (!o.on){ o.on = 1; o.img.setAttribute('href', o.src); } }); }
+  function line(q){ return 'M' + q.map(function(z){ return z[0].toFixed(1) + ' ' + z[1].toFixed(1); }).join('L'); }
+  function hhmm(m){ m = Math.round(m); return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); }
+  function indexAt(x){ for (var i = STEPS.length-1; i > 0; i--) if (x >= STEPS[i].at) return i; return 0; }
+  function draw(snap){
+    var i = indexAt(pos), st = STEPS[i], o = MAPS[st.m], f = Math.min(1, (pos-st.at)/st.ms);
+    var e = st.L ? (f < .5 ? 2*f*f : 1-Math.pow(-2*f+2,2)/2) : f, dist = e*st.L, j = 1;
+    while (j < st.q.length-1 && st.d[j] < dist) j++;
+    var P = st.q[0], done = [st.q[0]];
+    if (st.q.length > 1){
+      var seg = (st.d[j]-st.d[j-1]) || 1, u = (dist-st.d[j-1])/seg, A = st.q[j-1], B = st.q[j];
+      P = [A[0]+(B[0]-A[0])*u, A[1]+(B[1]-A[1])*u]; done = st.q.slice(0, j).concat([P]);
+    }
+    if (i !== cur){
+      snap = snap || cur < 0 || STEPS[cur].m !== st.m; cur = i;
+      Object.keys(MAPS).forEach(function(k){ MAPS[k].g.classList.toggle('on', k === st.m); });
+      o.all.setAttribute('d', st.q.length > 1 ? line(st.q) : '');
+      capB.textContent = st.t; capS.textContent = st.s;
+    }
+    o.trail.setAttribute('d', done.length > 1 ? line(done) : '');
+    var W = svg.clientWidth || 340, z = W < 480 ? 1.75 : 1.3; if (st.m === 'coast') z = W < 480 ? 1.35 : 1.08;
+    var vw = o.w/z, vh = vw*2/3;
+    var tx = Math.max(vw/2, Math.min(o.w-vw/2, P[0])), ty = Math.max(vh/2, Math.min(o.h-vh/2, P[1]));
+    if (!cam || snap || !playing || reduce) cam = [tx, ty]; else { cam[0] += (tx-cam[0])*.12; cam[1] += (ty-cam[1])*.12; }
+    cam[0] = Math.max(vw/2, Math.min(o.w-vw/2, cam[0])); cam[1] = Math.max(vh/2, Math.min(o.h-vh/2, cam[1]));
+    svg.setAttribute('viewBox', (cam[0]-vw/2) + ' ' + (cam[1]-vh/2) + ' ' + vw + ' ' + vh);
+    var px = vw/W;
+    o.all.setAttribute('stroke-width', 4*px); o.all.setAttribute('stroke-dasharray', 1*px + ' ' + 8*px); o.trail.setAttribute('stroke-width', 5*px);
+    dot.setAttribute('cx', P[0]); dot.setAttribute('cy', P[1]); dot.setAttribute('r', 9*px); dot.setAttribute('stroke-width', 3*px);
+    o.pe.forEach(function(n){
+      n.c.setAttribute('r', 5*px); n.c.setAttribute('stroke-width', 2.5*px);
+      var left = n.x > cam[0]+vw*.18;
+      n.t.setAttribute('x', n.x + (left ? -12 : 12)*px); n.t.setAttribute('y', n.y - 9*px); n.t.setAttribute('text-anchor', left ? 'end' : 'start');
+      n.t.setAttribute('font-size', 14*px); n.t.setAttribute('stroke-width', 4*px);
+    });
+    var now = hhmm(st.a + (st.b-st.a)*f); clock.textContent = now;
+    range.value = Math.round(pos/total*1000); range.setAttribute('aria-valuetext', now + ', ' + st.t);
+  }
+  function ui(){ playB.innerHTML = playing ? I.pause : I.play; playB.setAttribute('aria-label', playing ? 'Pause' : 'Play the day'); if (playing) big.hidden = true; }
+  function tick(n){
+    if (!playing) return;
+    if (last) pos = Math.min(total, pos + Math.min(100, n-last)); last = n;
+    if (pos >= total){ playing = false; ui(); draw(); return; }
+    draw(); raf = requestAnimationFrame(tick);
+  }
+  function play(){ load(); if (pos >= total) pos = 0; playing = true; last = 0; ui(); draw(true); raf = requestAnimationFrame(tick); }
+  function pause(){ playing = false; cancelAnimationFrame(raf); ui(); }
+  function go(i){ load(); big.hidden = true; pos = STEPS[Math.max(0, Math.min(STEPS.length-1, i))].at; last = 0; draw(true); }
+  big.addEventListener('click', function(){ play(); playB.focus({ preventScroll:true }); });
+  playB.addEventListener('click', function(){ playing ? pause() : play(); });
+  root.querySelector('.dm-prev').addEventListener('click', function(){ var i = indexAt(pos); go(pos - STEPS[i].at > 700 ? i : i-1); });
+  root.querySelector('.dm-next').addEventListener('click', function(){ go(indexAt(pos)+1); });
+  range.addEventListener('input', function(){ load(); pause(); big.hidden = true; pos = range.value/1000*total; draw(true); });
+  window.addEventListener('resize', function(){ draw(true); });
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting){ load(); draw(true); } }); }, { rootMargin:'500px' }).observe(root);
+    new IntersectionObserver(function(es){ es.forEach(function(x){ if (!x.isIntersecting && playing) pause(); }); }).observe(root);
+  } else load();
+  ui(); draw(true);
 })();
 </script>
 <script>
